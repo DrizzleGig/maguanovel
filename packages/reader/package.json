@@ -11,6 +11,10 @@
   "dependencies": {
     "@maguanovel/core": "workspace:*"
   },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --test --experimental-strip-types test/store.test.ts"
