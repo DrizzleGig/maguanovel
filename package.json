@@ -1,0 +1,16 @@
+{
+  "name": "maguanovel",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "MaguaNovel — 小说创作 Agent（本地优先，开源）",
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "dev": "pnpm --filter @maguanovel/web dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
