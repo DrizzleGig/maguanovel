@@ -203,6 +203,12 @@ importers:
 
   packages/core: {}
 
+  packages/reader:
+    dependencies:
+      '@maguanovel/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/ui:
     dependencies:
       '@maguanovel/core':
