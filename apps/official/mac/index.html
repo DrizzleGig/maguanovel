@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Magua Mac 测试版下载与安装 · 麻瓜</title>
+  <meta name="description" content="下载 Magua Mac 测试版。按步骤安装，用几句话试试中文输入、保存和重开。">
+  <link rel="canonical" href="https://maguanovel.com/mac/">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="../assets/app.webp">
+  <link rel="stylesheet" href="../site.css?v=1.0.1-device1">
+  <link rel="stylesheet" href="../guide.css?v=1">
+  <script defer src="../guide.js?v=1"></script>
+</head>
+<body class="guide mac">
+  <a class="skip" href="#guide">跳至下载和安装</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="Magua 官网首页"><img width="44" height="44" alt="" src="../assets/magua.webp">Magua</a>
+      <div class="guide-links">
+        <a href="../#download">其他版本</a>
+        <button type="button" data-copy="invite" hidden>复制测试邀请</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap reading" id="guide">
+    <div class="edition">
+      <div class="landscape" aria-hidden="true"></div>
+      <h1><span translate="no">Magua</span> Mac 测试版</h1>
+      <p id="compat">点屏幕左上角的苹果菜单 →「关于本机」。芯片名称以 Apple M 开头就可以试用，Intel 机型暂不支持。</p>
+      <a class="btn" href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-1.0.1-test.1/magua-1.0.1-mac-arm64-unsigned.dmg" aria-describedby="compat format warning">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>下载 Mac 测试版
+      </a>
+      <p id="format">版本 1.0.1　DMG 文件　306&nbsp;MB</p>
+      <p id="warning">本版没有 Apple 开发者签名和公证。若提示无法验证或应用已损坏，请停止安装，把提示截图发给邀请你的人。 <a href="https://support.apple.com/zh-cn/102445">Apple 安全说明</a></p>
+    </div>
+    <div class="steps">
+      <section>
+        <h2>怎么安装</h2>
+        <ol id="install-steps">
+          <li>在 Mac 上点「下载 Mac 测试版」，等下载完成。打开「下载」文件夹，双击刚下载的 <b>Magua 安装包</b>（文件名以 .dmg 结尾）。</li>
+          <li>把窗口里的 <b>Magua</b> 图标拖到「应用程序」（Applications）文件夹。</li>
+          <li>打开「应用程序」，双击 <b>Magua</b>。看到「长篇小说」就可以开始了。</li>
+        </ol>
+        <p class="aside-note">如果提示已有同名应用，先别覆盖。</p>
+      </section>
+      <section>
+        <h2>试写两句，再打开看看</h2>
+        <p id="sample">随便写几句就好，别放真实书稿。以下操作不用填密钥，也不用付费。</p>
+        <ol id="try-steps">
+          <li>点「长篇小说」→「新建作品」，输入书名「试写」，点「创建」。</li>
+          <li>在第一章写两句中文，换行，再改一个字。试试缩小窗口后，能不能看清按钮和正文。</li>
+          <li>等上方显示「已保存」，同时按下 <b>Command 和 Q</b> 退出。重开 Magua，找到「试写」，看看最后改的字还在不在。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>怎么反馈</h2>
+        <p id="reply">在原聊天里告诉对方，你用的 Mac 型号、系统版本、点了哪里、发生了什么。不知道型号也没关系。下载失败也请告诉对方。顺利的话回一句「能打开，字还在」就好。</p>
+        <p class="example">例如「Mac M2，打开时提示无法验证开发者。」</p>
+        <p id="privacy">截图前请遮住账号、密钥和私人内容。</p>
+        <button type="button" class="copy-reply" data-copy="reply" hidden>复制反馈格式</button>
+        <template id="invite-template">想请你用 Mac 帮我试试 Magua，看看写完的字能不能保存。谢谢！
+官网下载和说明 https://maguanovel.com/mac/
+
+怎么安装
+仅限 M 系列芯片。点「下载 Mac 测试版」，双击下载的 .dmg 文件，把 Magua 拖到「应用程序」再打开。如果系统提示无法验证，先停下，把提示发给我。
+
+怎么测试
+点「长篇小说」→「新建作品」，随便起个名，点「创建」。写两句中文，换行改个字，试试缩小窗口。等显示「已保存」，按 Command 和 Q 退出，重新打开看看字还在不在。
+
+怎么反馈
+顺利就回我「能打开，字还在」。有问题就告诉我 Mac 型号、卡在哪一步，或发张截图。请遮住个人信息。不用真书稿，不用填密钥。</template>
+        <template id="reply-template">Mac 测试版 1.0.1
+芯片和系统版本（知道就填）
+试到了哪一步？
+遇到了什么？
+重开后文字还在吗？</template>
+      </section>
+    </div>
+  </main>
+  <div class="notice" role="status" aria-live="polite"></div>
+  <footer><div class="wrap guide-links">
+    <a href="../">返回官网</a>
+    <a href="../android/">安卓 测试版</a>
+    <a href="#guide">回到下载</a>
+  </div></footer>
+</body>
+</html>

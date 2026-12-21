@@ -1,0 +1,58 @@
+/* Testing guides use the same ink, type and story illustrations as the homepage. */
+.guide .wrap{width:min(89%,1080px)}
+.guide [hidden]{display:none}
+.guide-links{display:flex;align-items:center;gap:clamp(14px,3vw,32px);font-size:15px}
+.guide-links a,.guide-links button,.copy-reply{display:inline-flex;align-items:center;min-height:44px;color:var(--purple)}
+.guide-links button,.copy-reply{border:1px solid var(--line);padding-inline:16px;border-radius:12px;font-weight:600}
+.guide-links button:hover,.copy-reply:hover{background:var(--tint);border-color:var(--accent)}
+.guide a:not(.btn,.brand):hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+.reading{display:grid;grid-template-columns:38% 54%;justify-content:space-between;align-items:start;padding-block:clamp(36px,5vw,76px)}
+.reading>div{min-width:0}
+.guide .landscape{aspect-ratio:1.9;border-radius:20px 20px 56px 20px;background:url("assets/modes.webp") 0 0/200% auto no-repeat}
+.android .landscape{background-position:100% 0}
+.guide h1{font-size:clamp(27px,2.62vw,38px);letter-spacing:0;margin:24px 0 12px;text-wrap:balance}
+.guide h1 span{font-family:var(--latin)}
+.guide h2{font-size:clamp(23px,2vw,28px);margin-bottom:14px;letter-spacing:.02em}
+.guide p,.guide li{text-wrap:pretty;overflow-wrap:anywhere}
+.edition p,.steps p{color:var(--muted)}
+.guide .btn{margin-top:24px;width:100%;background:linear-gradient(118deg,#7844dc,#5e38ca)}
+#format{margin:10px 0 18px;text-align:center;font-size:14px}
+#warning,.aside-note{font-size:14px;line-height:1.85}
+#warning a{white-space:nowrap;color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+.steps section+section{margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
+.steps ol{margin:12px 0 0;padding-left:1.5em}
+.steps li{padding-left:5px;margin:10px 0}
+.steps li::marker{color:var(--purple);font:700 1.13em var(--latin)}
+.aside-note{padding-left:1.2em;border-left:3px solid var(--tint);margin-top:14px}
+.steps .example{margin:10px 0;color:var(--ink)}
+.copy-reply{margin-top:18px}
+.guide footer .guide-links{justify-content:center;padding-block:16px;flex-wrap:wrap}
+.notice:not(:empty){position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 16px;max-width:90%;background:var(--ink);color:var(--paper);border-radius:12px;z-index:6;text-align:center;pointer-events:none}
+.guide dialog{width:min(90%,490px);padding:24px;overscroll-behavior:contain}
+.guide textarea{display:block;border:1px solid var(--line);background:var(--soft);width:100%;height:36vh;padding:12px;margin-top:12px;border-radius:10px;resize:vertical;font-size:16px}
+@media(min-width:861px) and (min-height:875px){
+ .edition{position:sticky;top:calc(var(--bar) + 28px)}
+}
+@media(max-width:860px){
+ .guide .wrap{width:min(89%,580px)}
+ .reading{display:block;padding:28px 0 44px}
+ .guide .landscape{aspect-ratio:3.2;border-radius:12px 12px 38px 12px;background-position-y:12%}
+ .guide h1{margin:18px 0 8px;font-size:clamp(26px,6vw,32px)}
+ .edition{margin-bottom:28px}
+ .guide .btn{margin-top:18px}
+ #format{margin:7px 0 12px}
+ .guide-links{font-size:14px}
+}
+@media(max-width:490px){
+ .reading{padding-top:20px}
+ .guide .brand{font-size:23px}
+ .guide-links{font-size:13px;gap:12px}
+ .guide-links button{padding-inline:10px}
+ #compat{font-size:15px}
+}
+@media(max-width:360px){
+ .guide .nav .brand img{width:29px}
+ .guide .nav .brand{font-size:21px}
+ .guide-links{gap:8px}
+ .guide-links button{padding-inline:6px}
+}

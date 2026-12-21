@@ -319,3 +319,24 @@ label{font-weight:550;display:block;margin-top:18px}
  .foot a:last-child{display:none}.install h3{font-size:16px}.install code{font-size:13px}
  .download .btn{height:46px;font-size:14px}.release-links{gap:0 8px}.release-links a+a{gap:8px}
 }
+/* Platform downloads. Each file is a plain link, including when JavaScript is off. */
+.trial-links,.trial-links a,.trial-list a{display:flex;align-items:center;flex-wrap:wrap}
+.trial-links{margin-top:10px;gap:0 20px;font-size:14px;color:var(--purple)}
+.trial-links a,.trial-list a{min-height:44px;gap:6px;font-weight:600}
+.trial-links a:last-child,.trial-list .trial-guide{font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.trial-links a:hover,.trial-list a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+.trial-list{margin-top:26px;text-align:left;scroll-margin-top:24px}
+.trial-list>div{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--line);padding:10px 0 15px}
+.trial-list .trial-download{color:var(--purple)}
+.trial-list small{grid-column:1/-1;line-height:1.7;color:var(--muted);font-size:13px}
+@media(max-width:960px){
+ .trial-links{gap:0 14px}.trial-list .trial-download{font-size:15px}
+ .download .btn{padding-inline:16px;font-size:15px}
+}
+@media(max-width:780px){
+ .trial-links{justify-content:center}.trial-list{max-width:440px;margin-inline:auto}
+}
+@media(max-width:365px){
+ .trial-links,.trial-links a:last-child{font-size:13px}.trial-links{gap:0 10px}
+ .trial-links a{gap:4px}.download .btn{padding-inline:10px;font-size:14px}
+}
