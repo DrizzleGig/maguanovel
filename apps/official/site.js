@@ -100,20 +100,6 @@ function controls(...buttons) {
   row.append(...buttons);
   scene.append(row);
 }
-function statusPanel() {
-  show('桌面版进度', `
-    <div class="preview-label"><img src="assets/app.webp" alt="">Magua 麻瓜 · 桌面端</div>
-    <h3>正在开发，暂未开放下载</h3>
-    <p>目前可以在这里体验麻瓜如何与你商量剧情。桌面安装包和系统要求会在开放下载时一同公布。</p>
-    <div class="status">
-      <div><strong>网页可体验</strong><span>尝试不同的剧情走向，调整候选稿，采纳或撤销。所有回答均为预写示例。</span></div>
-      <div><strong>桌面开发中</strong><span>本机书库、对话创作、改稿对照和版本恢复。</span></div>
-      <div><strong>后续计划</strong><span>根据你的修改学习写法、读者试读、插件与 Skill 分享。</span></div>
-    </div>`);
-  controls(action('体验创作演示', start));
-}
-all('[data-release]').forEach(el => el.onclick = statusPanel);
-
 const original = '十年没见。师父把剑换到了左手。';
 const source = '第三章里，师父教他练剑。右手执剑是比试，换了左手，便会在第三招露出一道空门，等他自己看破。';
 const paths = [
