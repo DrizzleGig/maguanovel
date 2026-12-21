@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Magua 麻瓜 · 小说创作 Agent</title>
+  <meta name="description" content="认识 Magua，一款为小说作者打造的桌面创作 Agent。体验麻瓜如何回看前文、推演剧情，和你一起写下一章。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/app.webp">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2.3"/><path d="M8 21h8m-4-3.5V21"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="m17 3 .8 3.2L21 7l-3.2.8L17 11l-.8-3.2L13 7l3.2-.8Z" stroke-width="1.3"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M3 12H1m22 0h-2M12 1v2m0 18v2M4 4l1.6 1.6M20 20l-1.6-1.6M4 20l1.6-1.6M20 4l-1.6 1.6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 5c1.1 6.1 2 7 8 8-6 1-6.9 1.9-8 8-1-6.1-2-7-8-8 6-1 7-1.9 8-8Z" fill="currentColor" stroke="none"/><path d="M18.5 2v7M15 5.5h7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><path d="M6 7.5v9M18 7.5c0 8-12 2-12 9"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M16 9c0 3.5-3.2 6-7 6a9 9 0 0 1-3.2-.65L2 16l1-3.85A5.5 5.5 0 0 1 2 9c0-3.5 3-6 7-6s7 2.5 7 6Z"/><path d="M19 9c4 2.5 3.6 6.2 1.8 8.4L22 21l-4-1.4a8 8 0 0 1-9-2"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 3-10 11-5 1 1-5 11-10 3Zm11-16 2-2a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3l-2 2M3 21l5-5"/><circle cx="10" cy="14" r="2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path stroke="none" fill="currentColor" d="M10 7.8a.5.5 0 0 0-.7.5v7.4a.5.5 0 0 0 .7.5l6.4-3.8a.5.5 0 0 0 0-.8Z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <a href="#main" class="skip">跳至正文</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="assets/magua.webp" alt="" width="44" height="44">Magua</a>
+      <nav id="links" aria-label="官网导航">
+        <a href="#top" aria-current="location">产品概览</a>
+        <a href="#spaces">创作模式</a>
+        <a href="#taste">写作偏好</a>
+        <a href="#tools">插件与 Skill</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="square" id="theme" aria-label="切换至深色外观" title="切换至深色外观"><svg><use href="#moon"/></svg></button>
+        <button class="btn compact" data-release><svg><use href="#monitor"/></svg>桌面版进度</button>
+        <button class="square" id="toggle" aria-expanded="false" aria-controls="links" aria-label="展开导航"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <div class="eyebrow"><i></i> Magua 麻瓜 <span></span> 桌面版开发中</div>
+          <h1 id="headline">越写越懂你的<br>小说创作 <em>Agent</em></h1>
+          <p>麻瓜回看前文找伏笔，从你的改稿里学写法。<br>下一章怎么写，你来定，也可以交给它推演。</p>
+          <div class="cta">
+            <button class="btn" data-start><svg><use href="#play"/></svg>体验创作演示</button>
+            <a class="text-link" href="#spaces">探索四种模式 <svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="stage">
+          <svg class="orbit" viewBox="0 0 790 560" aria-hidden="true">
+            <defs>
+              <linearGradient id="line"><stop stop-color="#c0a6f6"/><stop offset=".38" stop-color="#f5c384"/><stop offset=".87" stop-color="#a381f7"/><stop offset="1" stop-color="#f8c471"/></linearGradient>
+              <path id="twinkle" d="M0-16C2-3 3-2 13 0 3 2 2 3 0 16-2 3-3 2-13 0-3-2-2-3 0-16"/>
+            </defs>
+            <g transform="rotate(-22 400 284)" fill="none" stroke="url(#line)">
+              <ellipse cx="400" cy="284" rx="405" ry="176" opacity=".64"/>
+              <ellipse cx="402" cy="288" rx="410" ry="185" stroke-dasharray="2 7"/>
+            </g>
+            <use href="#twinkle" x="56" y="127" fill="#aa80fa"/><use href="#twinkle" x="731" y="423" fill="#e6ad53"/>
+            <use href="#twinkle" transform="translate(90 97) scale(.49)" fill="#f2bf6b"/>
+            <use href="#twinkle" transform="translate(715 451) scale(.5)" fill="#ae93ed"/>
+            <circle cx="47" cy="377" r="5" fill="#b098ec"/><circle cx="699" cy="64" r="5" fill="#f1b463"/>
+          </svg>
+          <article class="sample" aria-label="剧情推演示例">
+            <div class="bar">
+              <svg><use href="#book"/></svg>长篇小说 <b>/</b> 剧情推演
+              <small>预写演示</small>
+            </div>
+            <div class="conversation">
+              <p class="ask">师徒重逢，别让他们和好。其他你来想。</p>
+              <div class="persona"><img src="assets/magua.webp" width="34" height="34" alt="">Magua</div>
+              <div class="reply">
+                <p>我会让师父用左手拔剑。<br>徒弟一看就懂了，<strong>师父又在给他喂招。</strong></p>
+                <button class="ref" data-source><svg><use href="#book"/></svg>第三章 · 师父的左手 <svg><use href="#arrow"/></svg></button>
+              </div>
+              <div class="branches">
+                <button data-choice="0">让徒弟拆穿他 <svg><use href="#arrow"/></svg></button>
+                <button data-choice="1">让麻瓜来选 <svg><use href="#spark"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <img class="peeking" src="assets/magua.webp" alt="" width="128" height="128">
+        </div>
+      </div>
+    </section>
+
+    <section id="spaces" class="wrap modes">
+      <div class="section-title">
+        <h2>四种创作模式</h2>
+        <p>从你想做的事开始，试试麻瓜会怎么回应。</p>
+      </div>
+      <div class="cards">
+        <button class="mode" data-mode="0">
+          <span class="painting"></span>
+          <span class="mode-name"><svg><use href="#book"/></svg>长篇小说 <svg><use href="#arrow"/></svg></span>
+          <span class="detail">从前文找线索，一起推敲下一章。</span>
+        </button>
+        <button class="mode" data-mode="1">
+          <span class="painting"></span>
+          <span class="mode-name"><svg><use href="#fork"/></svg>同人小说 <svg><use href="#arrow"/></svg></span>
+          <span class="detail">从原作出发，试另一种结局。</span>
+        </button>
+        <button class="mode" data-mode="2">
+          <span class="painting"></span>
+          <span class="mode-name"><svg><use href="#chat"/></svg>角色对话 <svg><use href="#arrow"/></svg></span>
+          <span class="detail">走进一场戏，和角色当面聊聊。</span>
+        </button>
+        <button class="mode" data-mode="3">
+          <span class="painting"></span>
+          <span class="mode-name"><svg><use href="#box"/></svg>创造模式 <svg><use href="#arrow"/></svg></span>
+          <span class="detail">做插件、写 Skill，用自己的片段试跑。</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="taste wrap" id="taste" aria-labelledby="taste-title">
+      <div class="section-title">
+        <p class="kicker"><svg><use href="#pen"/></svg>写作偏好演示</p>
+        <h2 id="taste-title">哪一稿更像你？</h2>
+        <p>试着换一次选择，看看麻瓜会怎样写下一场。</p>
+      </div>
+      <div class="comparison">
+        <div class="versions" role="group" aria-label="选择你喜欢的写法">
+          <button type="button" data-taste="0" aria-pressed="true">
+            <span>第一稿</span>我把拜师帖撕了。风一吹，两半都贴在我腿上。我蹲下来，又撕了一回。
+          </button>
+          <button type="button" data-taste="1" aria-pressed="false">
+            <span>第二稿</span>我撕了拜师帖，一半是气他，一半是怕他开口留我。那样我就真走不成了。
+          </button>
+        </div>
+        <div class="next-scene">
+          <div class="persona"><img src="assets/magua.webp" width="34" height="34" alt="">Magua</div>
+          <div aria-live="polite">
+            <p id="reading"></p>
+            <p class="byline">十年后，师徒重逢</p>
+            <blockquote id="echo"></blockquote>
+          </div>
+          <button id="applyTaste" class="text-link">用这种写法推演剧情 <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <p class="disclaimer">两组片段均为预写示例，偏好只在本页生效。</p>
+    </section>
+
+    <section class="extensions" id="tools">
+      <div class="wrap toolbox">
+        <div>
+          <p class="kicker"><svg><use href="#box"/></svg>插件与 Skill</p>
+          <h2>把你的写作习惯，<br>做成麻瓜的本领。</h2>
+          <p class="lead">每次交稿前都要对一遍人物称呼？让插件找出称呼变化，再给麻瓜写一条 Skill，教它分清笔误和人物关系的转折。</p>
+          <button class="text-link" data-mode="3">试试创造模式 <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="recipe">
+          <div class="recipe-title"><svg><use href="#pen"/></svg>称呼检查 <small>Skill 示例</small></div>
+          <ol>
+            <li>找出同一个人先后用过的称呼。</li>
+            <li>对照两人最近一次见面的情节。</li>
+            <li>标出值得复核的原句，保留原文。</li>
+          </ol>
+          <div class="copyline"><span>创作指令</span><button id="copy" class="subtle">复制指令</button></div>
+          <textarea id="fallback" aria-label="可手动复制的指令" hidden readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap questions">
+      <h2>常见问题</h2>
+      <div class="answers">
+        <details><summary>现在可以下载 Magua 吗？</summary><p>桌面版正在开发，暂未开放公开下载。你可以先体验本站的互动演示。<button data-release>查看桌面版进度</button></p></details>
+        <details><summary>网页上的回答是实时生成的吗？</summary><p>所有对话和候选稿均为预写示例，用来体验创作流程。页面不调用模型，不需要账号或密钥。你在演示里改写的句子只保留在本页，刷新后会清空。</p></details>
+        <details><summary>我可以自己决定情节，只让麻瓜帮我推敲吗？</summary><p>可以。试试在演示里指定角色要做的事，或交给麻瓜选一个走向。两条路径都会先给出候选稿，你可以改写、保留原稿或撤销采纳。</p></details>
+        <details><summary>桌面端怎样处理我的书稿？</summary><p>Magua 以本机书库为基础。使用在线模型时，所选片段可能发送给相应的模型服务商。具体的数据范围、支持的模型和费用说明将在公开版本提供。</p></details>
+        <details><summary>插件和 Skill 有什么区别？</summary><p>插件给麻瓜添加工具，例如从多章正文里找出称呼变化。Skill 告诉麻瓜怎样使用工具、按什么标准判断和怎样呈现结果。官网的试跑使用固定样例，暂不提供安装。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><img src="assets/magua.webp" width="36" height="36" alt="">Magua</a>
+      <span>© 2026 Magua</span>
+      <button class="text-link" data-release>桌面版进度</button>
+      <a class="text-link" href="#top">回到顶部 <svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="dialog-head">
+      <img src="assets/magua.webp" width="34" height="34" alt="">
+      <h2 id="modalTitle"></h2>
+      <button class="square" aria-label="关闭" id="closeModal"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="scene"></div>
+  </dialog>
+</body>
+</html>
