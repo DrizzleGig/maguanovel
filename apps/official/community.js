@@ -16,7 +16,7 @@
     const original = primary.href;
     primary.href = trial.href;
     primary.lastChild.textContent = android ? '下载安卓测试版' : '下载 Mac 测试版';
-    info.textContent = android ? '安卓 8.0+ · 9.8 MB · 测试签名' : '仅 M 系列 · 306 MB · 未公证';
+    info.textContent = android ? '安卓 8.0+ · 9.8 MB · 测试签名' : '仅 M 系列 · 11.5 MB · 未公证';
     notes.href = android ? 'android/' : 'mac/';
     notes.textContent = '安装指南';
     trial.href = original;
@@ -25,13 +25,17 @@
     guide.textContent = '全部版本';
     guide.href = '#download';
   } else if (ios) {
-    primary.href = '#first-steps';
-    primary.textContent = '先看玩法';
-    info.textContent = 'iPhone 和 iPad 暂无安装包';
+    primary.href = 'try/';
+    primary.textContent = '打开网页试写';
+    info.textContent = '仅保存在浏览器 · 无 AI 回复 · 暂无原生包';
     notes.textContent = '其他设备';
     notes.href = '#download';
   }
 
+  const help = document.getElementById('iphone-usage');
+  const expandHelp = () => { if (location.hash === '#iphone-usage') help.open = true; };
+  window.addEventListener('hashchange', expandHelp);
+  expandHelp();
   const paths = document.querySelectorAll('[data-path]');
   for (const button of paths) {
     button.addEventListener('click', () => {
