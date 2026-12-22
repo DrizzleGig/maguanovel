@@ -87,23 +87,24 @@ h1 em{font-family:var(--latin);letter-spacing:-.045em;font-weight:600;color:var(
 .branches button,.subtle,.options button{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 16px;white-space:nowrap;gap:9px;background:var(--sheet)}
 .branches button:last-child,.options button:last-child{color:var(--purple)}
 .branches svg{color:var(--accent)}
-.modes{padding:50px 0 105px}
+.modes{padding:40px 0 clamp(48px,5vw,72px)}
 .section-title{text-align:center;margin-bottom:35px}
 .section-title h2{display:flex;align-items:center;justify-content:center;gap:22px}
 .section-title h2::after,.section-title h2::before{content:"";width:48px;height:1px;background:linear-gradient(to right,transparent,#b8a1e8)}
 .section-title h2::after{transform:rotate(180deg)}
 .section-title p{color:var(--muted);margin-top:12px;font-size:15px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.5vw,24px)}
-.mode{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;overflow:hidden;border-radius:18px;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);padding-bottom:22px}
-.mode:hover{transform:translateY(-5px);box-shadow:0 15px 34px #50388320}
-.painting{display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover}
-.mode-name{display:flex;margin:18px 7% 6px;font:700 clamp(19px,1.45vw,23px)/1.5 var(--serif)}
-.mode-name svg{color:var(--accent);width:1em;height:1em}
-.mode:nth-child(2) .mode-name svg:first-child{color:#427ed3}
-.mode:nth-child(3) .mode-name svg:first-child{color:#d26c4c}
-.mode:nth-child(4) .mode-name svg:first-child{color:#348d76}
+.mode{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;text-align:left;min-width:0;padding:clamp(19px,1.8vw,26px) 7%;border-radius:16px;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow)}
+.mode:hover,.mode:focus-visible{border-color:color-mix(in srgb,var(--accent) 46%,var(--line));background:var(--soft)}
+.mode-name{display:flex;font:700 clamp(19px,1.45vw,23px)/1.5 var(--serif)}
+.mode-name svg:first-child{flex:none;width:34px;height:34px;padding:6px;border-radius:10px;color:var(--mode-color,var(--accent));background:color-mix(in srgb,currentColor 11%,transparent)}
+.mode[data-mode="1"]{--mode-color:#427ed3}
+.mode[data-mode="2"]{--mode-color:#d26c4c}
+.mode[data-mode="3"]{--mode-color:#348d76}
+:root[data-night] .mode-name svg:first-child{color:color-mix(in srgb,var(--mode-color,var(--accent)) 72%,white)}
 .mode-name svg:last-child{margin-left:auto;color:var(--muted);font-size:15px}
-.detail{display:block;margin-inline:7%;color:var(--muted);font-size:14px;line-height:1.85}
+.detail{color:var(--muted);font-size:14px;line-height:1.75}
+.detail span{display:inline-block}
 .extensions{background:var(--soft)}
 .toolbox,.questions{display:grid;grid-template-columns:43% 48%;align-items:center;justify-content:space-between;padding:90px 3%}
 .kicker{margin-bottom:17px;gap:8px}
@@ -161,7 +162,7 @@ label{font-weight:550;display:block;margin-top:18px}
  .intro>p{max-width:23.5em}.conversation{padding:22px 5% 25px}
  .stage{margin-right:0}.branches button{font-size:13px;padding:8px 11px}
  .toolbox,.questions{padding-inline:0}.bar{padding:0 22px}
- .reply p{max-width:23em}.detail{font-size:13px}.mode{min-height:100%}
+ .reply p{max-width:23em}.detail{font-size:13px}
  .cta{gap:22px}
 }
 @media (max-width:960px){
@@ -173,8 +174,8 @@ label{font-weight:550;display:block;margin-top:18px}
  .conversation{padding:18px 16px 22px}
  .reply,.branches{margin-left:0}.ask{margin-bottom:14px;font-size:13px;padding:9px 12px}
  .branches{gap:8px;margin-top:16px}.branches button{font-size:13px;padding:8px 10px}
- .cards{grid-template-columns:1fr 1fr;gap:24px}.painting{aspect-ratio:1.86}.detail{font-size:14px}
- .modes{padding-top:35px;padding-bottom:75px}.toolbox{padding-block:66px;grid-template-columns:43% 51%}
+ .cards{grid-template-columns:1fr 1fr;gap:18px}.detail{font-size:14px}
+ .modes{padding:32px 0 48px}.toolbox{padding-block:66px;grid-template-columns:43% 51%}
  .recipe{padding:20px}.recipe li{font-size:14px}.questions{padding-block:70px}
 }
 @media (max-width:780px){
@@ -199,9 +200,9 @@ label{font-weight:550;display:block;margin-top:18px}
  .recipe{margin-top:32px}.questions h2{margin:0 0 14px}
  .foot{gap:15px;flex-wrap:wrap}.foot span{display:none}.foot .brand{margin-right:auto}
  .foot .text-link{font-size:13px}.foot .brand{font-size:23px}.foot .brand img{width:33px;height:auto}
- .mode-name{font-size:18px;margin:12px 6% 6px}.detail{margin:0 6%;font-size:13px}
- .cards{gap:14px}.mode{border-radius:14px;padding-bottom:14px}
- .painting{aspect-ratio:1.56}.modes{padding-bottom:52px}.kicker{margin-bottom:12px}
+ .mode-name{font-size:18px}.detail{font-size:13px}
+ .cards{gap:14px}.mode{border-radius:14px;padding:16px 7%;gap:9px}
+ .modes{padding-bottom:38px}.kicker{margin-bottom:12px}
 }
 @media (max-width:490px){
  .nav .brand{font-size:25px;gap:6px}.brand img{width:35px;height:auto}.nav-actions{gap:7px}
@@ -217,7 +218,7 @@ label{font-weight:550;display:block;margin-top:18px}
  .ref{font-size:12px}.stage{margin-top:53px}.mode-name svg:last-child{display:none}
  h2{font-size:26px}.section-title h2::before,.section-title h2::after{width:34px}
  .section-title p{max-width:21em}.cards{gap:12px}
- .mode-name{font-size:17px;gap:7px}.detail{line-height:1.65}
+ .mode-name{font-size:17px;gap:7px}.mode-name svg:first-child{width:28px;height:28px;padding:5px;border-radius:8px}.detail{line-height:1.65}
  .lead{font-size:15px}.recipe{padding:18px 16px}.recipe li{gap:10px}
  summary{font-size:15px}details p{font-size:14px;padding-right:0}
  .foot{gap:12px}.foot a:last-child{font-size:0}.foot a:last-child svg{font-size:17px}
@@ -230,7 +231,7 @@ label{font-weight:550;display:block;margin-top:18px}
  .nav-actions .btn svg{display:none}.nav .brand{font-size:22px}
  .cta{gap:14px}.cta .btn{padding-inline:11px}.cta .text-link{font-size:13px}
  .branches{flex-wrap:wrap}.branches button{padding-inline:7px}
- .mode-name{font-size:16px}.mode-name svg{width:16px}.detail{font-size:12px}
+ .mode-name{font-size:16px}.detail{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
