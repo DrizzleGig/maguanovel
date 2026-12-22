@@ -38,7 +38,7 @@
 .letter ::placeholder{opacity:1;color:var(--muted)}
 #privacy-hint{font-size:13px;line-height:1.8;color:var(--muted);margin:15px 0}
 #privacy-hint a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
-#receipt:not(:empty){font-size:16px;margin-top:16px;color:var(--purple);overflow-wrap:anywhere}
+#receipt:not(:empty){font-size:16px;margin-top:16px;color:var(--purple);overflow-wrap:anywhere;white-space:pre-line}
 #receipt[data-error]{color:#b83832}
 [data-night] #receipt[data-error]{color:#ffaaa2}
 @media (max-width:1090px){

@@ -10,8 +10,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://formsubmit.co; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/app.webp">
   <link rel="stylesheet" href="site.css?v=2-alpha1">
-  <link rel="stylesheet" href="community.css?v=2-alpha1">
-  <script defer src="community.js?v=2-alpha1"></script>
+  <link rel="stylesheet" href="community.css?v=2-alpha1.2">
+  <script defer src="community.js?v=2-alpha1.2"></script>
   <script defer src="site.js?v=1.0.1"></script>
 </head>
 <body id="top">
@@ -212,7 +212,7 @@
         <article id="chat-preview" hidden>
           <p class="kicker"><svg aria-hidden="true"><use href="#chat"/></svg>角色朋友 · 预写示例</p>
           <div class="lines"><p>你怎么不接那一剑？</p><p>他换了左手。小时候，他只有教我时才用左手。</p></div>
-          <p>在安卓测试版的角色对话里添加朋友。给她写一段往事，单独聊聊，或把师父也拉进群。AI 回复需要自己的模型密钥，可能产生费用。</p>
+          <p>在安卓测试版打开「角色对话 → 添加朋友」，选一本试读作品或导入自己的 TXT，选角色和起始章节。可以单聊，也可以发起群聊。AI 回复需要自己的模型密钥，可能产生费用。</p>
           <a class="text-link" href="android/">看看安卓怎么安装 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
       </div>
@@ -307,10 +307,11 @@
           </details>
           <input name="_honey" type="text" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
           <p id="privacy-hint">请勿填写书稿、密码或 API Key。留言通过 FormSubmit 转交维护者邮箱。<a href="policy.html#feedback-privacy">了解隐私</a></p>
-          <button class="btn" type="submit" disabled>提交反馈 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="btn" type="submit" disabled><span>提交反馈</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </fieldset>
         <noscript>请启用浏览器的 JavaScript 来提交反馈。</noscript>
         <p id="receipt" role="status" tabindex="-1"></p>
+        <button type="button" class="text-link" id="save-message" hidden>复制留言</button>
         <button type="button" class="text-link" id="again" hidden>再写一条</button>
       </form>
     </section>

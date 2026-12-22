@@ -45,6 +45,8 @@
   const form = document.getElementById('feedback-form');
   const fields = form.querySelector('fieldset');
   const submit = form.querySelector('[type=submit]');
+  const submitLabel = submit.querySelector('span');
+  const save = document.getElementById('save-message');
   const message = form.elements.message;
   const device = form.elements.device;
   const status = document.getElementById('receipt');
@@ -59,7 +61,21 @@
   function report(text, error = false) {
     status.toggleAttribute('data-error', error);
     status.textContent = text;
+    submitLabel.textContent = error ? '重新提交' : '提交反馈';
+    save.hidden = !error;
+    save.textContent = '复制留言';
   }
+
+  save.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      save.textContent = '已复制，记得粘贴到备忘录';
+    } catch {
+      message.focus();
+      message.select();
+      save.textContent = '已选中文字，请手动复制';
+    }
+  });
 
   form.addEventListener('input', () => {
     receipt = '';
@@ -122,13 +138,13 @@
       message.placeholder = example;
       fields.hidden = true;
       again.hidden = false;
-      report('谢谢你，留言已提交！编号 ' + receipt + '。');
+      report('谢谢你，留言已提交！\n编号 ' + receipt);
       receipt = '';
       if (form.getBoundingClientRect().bottom > 0 && form.getBoundingClientRect().top < innerHeight) {
         status.focus();
       }
     } catch {
-      report('还没确认是否送达。文字已留在本页，可以先复制保存，稍后再试。编号 ' + receipt + '。', true);
+      report('还没确认是否送达。可以先复制留言保存，稍后点「重新提交」。\n编号 ' + receipt, true);
     } finally {
       clearTimeout(timer);
       clearTimeout(pending);
