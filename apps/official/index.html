@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Magua 麻瓜 · 小说创作 Agent</title>
-  <meta name="description" content="Magua 麻瓜是一款开源的小说创作 Agent。下载 Windows 正式版、Mac 和安卓测试版，查看安装说明，或在线体验创作演示。">
+  <meta name="description" content="Magua 麻瓜是一款开源的小说创作 Agent。下载 Windows 正式版或 Windows、安卓、Mac 测试版，查看安装说明，或在线体验创作演示。">
   <link rel="canonical" href="https://maguanovel.com/">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://formsubmit.co; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/app.webp">
-  <link rel="stylesheet" href="site.css?v=1.0.1-device1">
+  <link rel="stylesheet" href="site.css?v=2-alpha1">
+  <link rel="stylesheet" href="community.css?v=2-alpha1">
+  <script defer src="community.js?v=2-alpha1"></script>
   <script defer src="site.js?v=1.0.1"></script>
 </head>
 <body id="top">
@@ -36,13 +38,15 @@
     <div class="wrap nav">
       <a class="brand" href="#top"><img src="assets/magua.webp" alt="" width="44" height="44">Magua</a>
       <nav id="links" aria-label="官网导航">
-        <a href="#top" aria-current="location">产品概览</a>
+        <a href="#top" aria-current="location">概览</a>
         <a href="#spaces">创作模式</a>
         <a href="#taste">写作偏好</a>
         <a href="#tools">插件与 Skill</a>
         <a href="#faq">常见问题</a>
+        <a href="#feedback" class="menu-feedback">反馈与许愿</a>
       </nav>
       <div class="nav-actions">
+        <a class="feedback-link" href="#feedback"><svg aria-hidden="true"><use href="#chat"/></svg>反馈<span>与许愿</span></a>
         <button class="square" id="theme" aria-label="切换至深色外观" title="切换至深色外观"><svg><use href="#moon"/></svg></button>
         <a class="btn compact" href="#download"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载与安装</a>
         <button class="square" id="toggle" aria-expanded="false" aria-controls="links" aria-label="展开导航"><svg><use href="#menu"/></svg></button>
@@ -53,22 +57,23 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="intro">
-          <div class="eyebrow"><i></i> Magua 麻瓜 <span></span> v1.0.1 已发布</div>
+          <div class="eyebrow"><i></i> Magua 麻瓜 <span></span> v2.0 公开测试中</div>
           <h1 id="headline">越写越懂你的<br>小说创作 <em>Agent</em></h1>
           <p>麻瓜回看前文找伏笔，从你的改稿里学写法。<br>下一章怎么写，你来定，也可以交给它推演。</p>
           <div class="cta">
-            <a class="btn" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v1.0.1/magua-1.0.1-win-x64-unsigned.exe" aria-describedby="file-info"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 版</a>
+            <a class="btn" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v1.0.1/magua-1.0.1-win-x64-unsigned.exe" aria-describedby="file-info"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 正式版</a>
             <button class="text-link" data-start><svg aria-hidden="true"><use href="#play"/></svg>体验创作演示</button>
           </div>
           <div class="release-links">
             <a id="file-info" href="#download">x64 · 334.9 MiB · 未签名</a>
-            <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/v1.0.1">发行说明</a>
-            <a href="https://github.com/DrizzleGig/magua-desktop" aria-label="GitHub 开源仓库">GitHub</a>
+            <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/v1.0.1">正式版说明</a>
+            <a class="repo-link" href="https://github.com/DrizzleGig/magua-desktop" aria-label="前往 GitHub 查看项目并点 Star"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.6l3 6.1 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/></svg>GitHub Star</a>
           </div>
           <div class="trial-links">
+            <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/Magua-2.0.0-alpha.1-Windows-x64-public.exe"><svg aria-hidden="true"><use href="#download-icon"/></svg>Windows 测试版</a>
             <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-1.0.1-test.1/magua-1.0.1-mac-arm64-unsigned.dmg" aria-label="下载 Mac 测试版，仅限 M 系列芯片"><svg aria-hidden="true"><use href="#download-icon"/></svg>Mac 测试版</a>
-            <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/android-0.1.0-test.1/Magua-Android-test.apk" aria-label="下载安卓测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>安卓测试版</a>
-            <a href="#trials">安装指南</a>
+            <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/Magua-2.0.0-alpha.1-Android-public.apk" aria-label="下载安卓测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>安卓测试版</a>
+            <a href="#trials">怎么安装</a>
           </div>
         </div>
         <div class="stage">
@@ -187,6 +192,32 @@
       </div>
     </section>
 
+    <section id="first-steps" class="wrap first-steps" aria-labelledby="start-heading">
+      <div>
+        <p class="kicker"><svg aria-hidden="true"><use href="#spark"/></svg>第一次用麻瓜</p>
+        <h2 id="start-heading">重逢这场戏，<br>还可以怎么写？</h2>
+        <p>电脑上试写一段，或拿手机问问故事里的人。选一种玩法，看看从哪里开始。</p>
+        <div class="path-buttons" role="group" aria-label="选择试玩方式">
+          <button aria-pressed="true" data-path="write" aria-controls="write">用电脑写一段</button>
+          <button aria-pressed="false" data-path="chat" aria-controls="chat-preview">用手机找角色聊天</button>
+        </div>
+      </div>
+      <div class="story-page">
+        <article id="write">
+          <p class="kicker"><svg aria-hidden="true"><use href="#book"/></svg>长篇小说 · 试写示例</p>
+          <blockquote>剑递到一半，师父忽然换了左手。<br>她往前一步，又站住了。</blockquote>
+          <p>打开「长篇小说」，新建一本书。写下这两句，等保存后重新打开，看看她还站不站在那里。</p>
+          <a class="text-link" href="#download">下载 Windows 正式版 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+        <article id="chat-preview" hidden>
+          <p class="kicker"><svg aria-hidden="true"><use href="#chat"/></svg>角色朋友 · 预写示例</p>
+          <div class="lines"><p>你怎么不接那一剑？</p><p>他换了左手。小时候，他只有教我时才用左手。</p></div>
+          <p>在安卓测试版的角色对话里添加朋友。给她写一段往事，单独聊聊，或把师父也拉进群。AI 回复需要自己的模型密钥，可能产生费用。</p>
+          <a class="text-link" href="android/">看看安卓怎么安装 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+
     <section id="download" class="wrap download" aria-labelledby="download-heading">
       <div>
         <p class="kicker"><svg aria-hidden="true"><use href="#download-icon"/></svg>Windows x64 · 2026 年 12 月 21 日</p>
@@ -196,23 +227,30 @@
         <div class="release-links">
           <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/v1.0.1">发行说明</a>
           <a href="https://github.com/DrizzleGig/magua-desktop">GitHub 开源仓库</a>
-          <a href="https://github.com/DrizzleGig/magua-desktop/issues">反馈问题</a>
+          <a href="#feedback">反馈问题</a>
         </div>
         <div id="trials" class="trial-list">
+          <h3>想试试新版？</h3>
+          <p>Windows 和安卓为 2.0.0-alpha.1，Mac 为 1.0.1。请先用几句虚构文字试写。</p>
+          <div>
+            <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/Magua-2.0.0-alpha.1-Windows-x64-public.exe" aria-describedby="windows-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 测试版</a>
+            <a class="trial-guide" href="windows/">安装与测试</a>
+            <small id="windows-compat">Windows x64 · 370.2&nbsp;MB · 未签名</small>
+          </div>
           <div>
             <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-1.0.1-test.1/magua-1.0.1-mac-arm64-unsigned.dmg" aria-describedby="mac-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载 Mac 测试版</a>
             <a class="trial-guide" href="mac/" aria-label="Mac 安装与测试指南">安装与测试</a>
             <small id="mac-compat">仅限 M 系列芯片 · 306&nbsp;MB · 未经 Apple 公证</small>
           </div>
           <div>
-            <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/android-0.1.0-test.1/Magua-Android-test.apk" aria-describedby="android-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载安卓测试版</a>
+            <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/Magua-2.0.0-alpha.1-Android-public.apk" aria-describedby="android-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载安卓测试版</a>
             <a class="trial-guide" href="android/" aria-label="安卓安装与测试指南">安装与测试</a>
-            <small id="android-compat">安卓 8.0 及以上 · 4.2&nbsp;MB · 测试签名</small>
+            <small id="android-compat">安卓 8.0 及以上 · 9.8&nbsp;MB · 测试签名</small>
           </div>
         </div>
       </div>
       <div class="install">
-        <h3><svg aria-hidden="true"><use href="#shield"/></svg>Windows 安装前，请先核对文件</h3>
+        <h3><svg aria-hidden="true"><use href="#shield"/></svg>Windows 正式版安装前，请先核对文件</h3>
         <p id="unsigned-note">本版未签名，Windows 可能提示发布者未知。请从上方的 GitHub 官方仓库下载，在文件所在目录打开 PowerShell，运行下面的命令。</p>
         <code>Get-FileHash -Algorithm SHA256 .\magua-1.0.1-win-x64-unsigned.exe</code>
         <p>将结果与 <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v1.0.1/magua-1.0.1-win-x64-unsigned.exe.sha256">SHA-256 校验文件</a> 逐位对照。如有不同，请停止安装。</p>
@@ -220,19 +258,61 @@
           <summary>直接查看 SHA-256</summary>
           <code>768c57f37f5124afe8edd9fb663da14af5b1d570b2a6f7075221f00debc21e81</code>
         </details>
+        <p class="trial-info">测试版的书稿和聊天仅保存在本机。账号、同步和配对暂未开放。iPhone 暂无安装包。</p>
+        <a class="policy-link" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/SHA256SUMS.txt">查看 2.0 测试版校验值</a>
         <a class="policy-link" href="policy.html">代码签名政策 · Code signing policy</a>
       </div>
     </section>
     <section id="faq" class="wrap questions">
       <h2>常见问题</h2>
       <div class="answers">
-        <details><summary>支持哪些系统？如何更新或卸载？</summary><p>正式版支持 Windows x64。另有 <a href="mac/">Mac 测试版（M 系列芯片）</a>和<a href="android/">安卓测试版</a>，点开即可查看各自的安装步骤。各设备上的书稿不会自动同步。更新或卸载前请先备份。Windows 用户可以从<a href="https://github.com/DrizzleGig/magua-desktop/releases/latest">最新正式版</a>手动下载，或在「设置 → 应用」中找到 Magua Desktop，选择「卸载」。</p></details>
+        <details><summary>支持哪些系统？如何更新或卸载？</summary><p>正式版支持 Windows x64。另有 <a href="windows/">Windows 测试版</a>、<a href="mac/">Mac 测试版（M 系列芯片）</a>和<a href="android/">安卓测试版</a>，点开即可查看各自的安装步骤。各设备上的书稿不会自动同步。更新或卸载前请先备份。Windows 用户可以从<a href="https://github.com/DrizzleGig/magua-desktop/releases/latest">最新正式版</a>手动下载，或在「设置 → 应用」中找到 Magua Desktop，选择「卸载」。</p></details>
         <details><summary>怎样把开发版的书稿带到正式版？</summary><p>正式版使用独立资料目录。请在原应用中逐个工作区保存快照并导出，再到正式版对应模式的「设置 → 数据与备份」导入为副本，重启后选择副本。确认书稿无误前请保留原件。导出的备份是明文，请妥善保管。</p></details>
         <details><summary>网页上的回答是实时生成的吗？</summary><p>所有对话和候选稿均为预写示例，用来体验创作流程。页面不调用模型，不需要账号或密钥。你在演示里改写的句子只保留在本页，刷新后会清空。</p></details>
         <details><summary>我可以自己决定情节，只让麻瓜帮我推敲吗？</summary><p>可以。试试在演示里指定角色要做的事，或交给麻瓜选一个走向。两条路径都会先给出候选稿，你可以改写、保留原稿或撤销采纳。</p></details>
         <details><summary>使用模型要收费吗？哪些内容会发给模型？</summary><p>本地写作无需模型账号。使用在线模型时，你需要自行配置服务，费用由服务商按账号计收。请求可能包含选段、相关上下文、任务提示和工具说明。请先核对服务商与引用范围。<a href="policy.html#privacy">了解数据与隐私</a></p></details>
         <details><summary>插件和 Skill 有什么区别？</summary><p>插件给麻瓜添加工具，例如从多章正文里找出称呼变化。Skill 告诉麻瓜怎样使用工具、按什么标准判断和怎样呈现结果。官网的试跑使用固定样例，暂不提供安装。</p></details>
       </div>
+    </section>
+    <section class="wrap feedback" id="feedback" aria-labelledby="feedback-heading">
+      <div>
+        <p class="kicker"><svg aria-hidden="true"><use href="#chat"/></svg>反馈与许愿</p>
+        <h2 id="feedback-heading">有问题，或有个好点子？</h2>
+        <p>下载卡在哪一步？希望麻瓜多会什么？像写评论一样，说一句就好。</p>
+        <p>不用注册。留言会私下送到维护者邮箱。</p>
+        <a class="text-link" href="https://github.com/DrizzleGig/magua-desktop">喜欢麻瓜？去 GitHub 点个 Star <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <form id="feedback-form" class="letter" method="post">
+        <fieldset>
+          <legend>你想说什么？</legend>
+          <div class="topics">
+            <label><input type="radio" name="kind" value="遇到问题" checked>遇到问题</label>
+            <label><input type="radio" name="kind" value="想要新功能">想要新功能</label>
+          </div>
+          <label for="platform">在哪儿用的？<small>选填</small></label>
+          <select id="platform" name="device">
+            <option value="">不确定也没关系</option>
+            <option value="windows">Windows 测试版 2.0</option>
+            <option value="stable">Windows 正式版 1.0.1</option>
+            <option value="android">安卓测试版 2.0</option>
+            <option value="mac">Mac 测试版 1.0.1</option>
+            <option value="site">官网或下载</option>
+            <option value="other">其他</option>
+          </select>
+          <label for="message">留言</label>
+          <textarea id="message" name="message" rows="4" required maxlength="1500" aria-describedby="privacy-hint" placeholder="比如，我用安卓手机写到第二行，键盘把字挡住了。"></textarea>
+          <details class="contact">
+            <summary>希望收到回复？留下邮箱（选填）</summary>
+            <input id="reply-email" name="email" aria-label="接收回复的邮箱" type="email" autocomplete="email" maxlength="200" placeholder="填写能收到回复的邮箱">
+          </details>
+          <input name="_honey" type="text" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+          <p id="privacy-hint">请勿填写书稿、密码或 API Key。留言通过 FormSubmit 转交维护者邮箱。<a href="policy.html#feedback-privacy">了解隐私</a></p>
+          <button class="btn" type="submit" disabled>提交反馈 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </fieldset>
+        <noscript>请启用浏览器的 JavaScript 来提交反馈。</noscript>
+        <p id="receipt" role="status" tabindex="-1"></p>
+        <button type="button" class="text-link" id="again" hidden>再写一条</button>
+      </form>
     </section>
   </main>
   <footer>
@@ -241,6 +321,7 @@
       <span>© 2026 Magua</span>
       <a class="text-link" href="https://github.com/DrizzleGig/magua-desktop">GitHub</a>
       <a class="text-link" href="https://github.com/DrizzleGig/magua-desktop/releases/tag/v1.0.1">发行说明</a>
+      <a class="text-link" href="#feedback">反馈与许愿</a>
       <a class="text-link" href="policy.html">签名与隐私</a>
       <a class="text-link" href="#top">回到顶部 <svg><use href="#arrow"/></svg></a>
     </div>

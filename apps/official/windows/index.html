@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Magua Windows 测试版下载与安装 · 麻瓜</title>
+  <meta name="description" content="下载 Magua Windows 测试版。按步骤安装，用几句话试试中文输入、保存和重开。">
+  <link rel="canonical" href="https://maguanovel.com/windows/">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="../assets/app.webp">
+  <link rel="stylesheet" href="../site.css?v=1.0.1-device1">
+  <link rel="stylesheet" href="../guide.css?v=1">
+  <script defer src="../guide.js?v=1"></script>
+</head>
+<body class="guide windows">
+  <a class="skip" href="#guide">跳至下载和安装</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="Magua 官网首页"><img width="44" height="44" alt="" src="../assets/magua.webp">Magua</a>
+      <div class="guide-links">
+        <a href="../#download">其他版本</a>
+        <button type="button" data-copy="invite" hidden>复制测试邀请</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap reading" id="guide">
+    <div class="edition">
+      <div class="landscape" aria-hidden="true"></div>
+      <h1><span translate="no">Magua</span> Windows 测试版</h1>
+      <p id="compat">适用于 Windows 10 或 11 的 x64 电脑。无需安装 Node.js。正式版可以继续用。</p>
+      <a class="btn" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/Magua-2.0.0-alpha.1-Windows-x64-public.exe" aria-describedby="compat format warning">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>下载 Windows 测试版
+      </a>
+      <p id="format">版本 2.0.0-alpha.1　EXE 文件　370.2&nbsp;MB</p>
+      <p id="warning">未签名。可先<a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.1/SHA256SUMS.txt">核对校验值</a>。如被系统拦截，请停止安装并反馈，保留安全防护。若已装专用联动包 Magua Alpha 2，请不要覆盖安装。</p>
+    </div>
+    <div class="steps">
+      <section>
+        <h2>怎么安装</h2>
+        <ol id="install-steps">
+          <li>点「下载 Windows 测试版」，等待下载完成。</li>
+          <li>从浏览器的下载列表打开 <b>Magua-2.0.0-alpha.1-Windows-x64-public.exe</b>。</li>
+          <li>确认文件来源后运行。安装完成后，在开始菜单找「Magua Alpha 2」。</li>
+        </ol>
+        <p class="aside-note">公开版数据留在本机，账号、同步和配对暂未开放。写作无需密钥。AI 回复需要自己的模型密钥，可能产生费用。</p>
+      </section>
+      <section>
+        <h2>试写两句，再打开看看</h2>
+        <p id="sample">随便写几句就好，别放真实书稿。以下操作不用填密钥，也不用付费。</p>
+        <ol id="try-steps">
+          <li>打开「长篇小说」，新建作品「试写」。</li>
+          <li>写两句中文，换行，改一个字。等保存完成后退出。</li>
+          <li>重新打开「试写」，看看最后改的字还在不在。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>怎么反馈</h2>
+        <p id="reply">点下方按钮，写下你点了哪里、遇到什么，或者说说你想要的功能。不用登录。</p>
+        <a class="copy-reply" href="../?device=windows#feedback">去官网留言</a>
+        <p class="example">例如「安装后能打开，但新建作品时按钮点不动。」</p>
+        <p id="privacy">不要填写私人书稿、密钥或账号密码。</p>
+        <button type="button" class="copy-reply" data-copy="reply" hidden>复制反馈格式</button>
+        <template id="invite-template">请用 Windows x64 电脑帮我试试 Magua。下载和安装说明 https://maguanovel.com/windows/
+写两句虚构内容，等保存后退出，再打开看字还在不在。遇到拦截请停下，在 https://maguanovel.com/?device=windows#feedback 告诉我卡在哪一步。不要发书稿和密钥。</template>
+        <template id="reply-template">Windows 测试版 2.0.0-alpha.1
+电脑型号和系统版本（知道就填）
+试到了哪一步？
+遇到了什么？
+重开后文字还在吗？</template>
+      </section>
+    </div>
+  </main>
+  <div class="notice" role="status" aria-live="polite"></div>
+  <footer><div class="wrap guide-links">
+    <a href="../">返回官网</a>
+    <a href="../mac/">Mac 测试版</a>
+    <a href="#guide">回到下载</a>
+  </div></footer>
+</body>
+</html>
