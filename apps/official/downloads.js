@@ -2,7 +2,7 @@
 
 // Count public release installers, including prereleases. Never count link clicks.
 (() => {
-  const key = 'magua.site.downloads.v1';
+  const key = 'magua.site.downloads.v2';
   const platforms = {exe:'windows', dmg:'mac', apk:'android'};
   const validCount = n => Number.isSafeInteger(n) && n >= 0;
   const format = new Intl.NumberFormat('zh-CN');

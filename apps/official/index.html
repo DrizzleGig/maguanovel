@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="community.css?v=single-1">
   <link rel="stylesheet" href="resources.css?v=single-1">
   <script defer src="resources.js?v=single-1"></script>
-  <script defer src="downloads.js?v=1"></script>
+  <script defer src="downloads.js?v=2"></script>
   <script defer src="community.js?v=alpha6"></script>
   <script defer src="site.js?v=single-1"></script>
 </head>
@@ -64,7 +64,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="intro">
-          <div class="eyebrow"><i></i> <a href="#trials">麻瓜 2.0 公开测试</a><span></span><a href="#download-stats" class="count-link">累计下载 <b data-count="total">45</b> 次<small data-asof>（12/22）</small></a></div>
+          <div class="eyebrow"><i></i> <a href="#trials">麻瓜 2.0 公开测试</a><span></span><a href="#download-stats" class="count-link">累计下载 <b data-count="total">48</b> 次<small data-asof>（12/23）</small></a></div>
           <h1 id="headline">越写越懂你的<br>小说创作 <em>Agent</em></h1>
           <p>麻瓜回看前文找伏笔，从你的改稿里学写法。<br>下一章怎么写，你来定，也可以交给它推演。</p>
           <div class="cta">
@@ -77,7 +77,6 @@
             <a class="repo-link" href="https://github.com/DrizzleGig/magua-desktop" aria-label="前往 GitHub 查看项目并点 Star"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.6l3 6.1 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/></svg>GitHub Star</a>
           </div>
           <div class="trial-links">
-
             <a href="#mac" aria-label="选择 Mac 测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>Mac 测试版</a>
             <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/android-2.0.0-alpha.6/Magua-2.0.0-alpha.6-Android-public.apk" aria-label="下载安卓测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>安卓测试版</a>
             <a href="#trials">怎么安装</a>
@@ -276,14 +275,14 @@
         <h2 id="download-heading">下载中心</h2>
         <p class="guide-note">测试版请用虚构内容，更新前先备份。账号同步尚未开放。</p>
         <div class="download-stats" id="download-stats">
-          <h3>安装包累计下载 <strong data-count="total">45</strong> 次</h3>
+          <h3>安装包累计下载 <strong data-count="total">48</strong> 次</h3>
           <dl>
-            <div><dt>Windows</dt><dd data-count="windows">20</dd></div>
-            <div><dt>Mac</dt><dd data-count="mac">13</dd></div>
-            <div><dt>安卓</dt><dd data-count="android">12</dd></div>
+            <div><dt>Windows</dt><dd data-count="windows">11</dd></div>
+            <div><dt>Mac</dt><dd data-count="mac">18</dd></div>
+            <div><dt>安卓</dt><dd data-count="android">19</dd></div>
           </dl>
-          <p>统计 <a href="https://github.com/DrizzleGig/magua-desktop/releases">GitHub Releases</a> 各版本安装包的下载次数，含重复下载，不含网页试写。</p>
-          <small data-update role="status">截至 2026 年 12 月 22 日</small>
+          <p>统计 <a href="https://github.com/DrizzleGig/magua-desktop/releases">GitHub Releases</a> 当前公开安装包的下载次数，含重复下载，不含已撤下的版本或网页试写。</p>
+          <small data-update role="status">截至 2026 年 12 月 23 日</small>
         </div>
         <p>账号服务尚未开放。当前请在一台设备上用虚构内容测试。旧版本的资料不会自动迁入，请保留原应用和备份。</p>
         <details>
@@ -484,6 +483,7 @@
       <div class="answers">
         <details name="faq" id="iphone-usage"><summary>怎样用 iPhone 试写？</summary><p>用 Safari <a href="try/">打开网页试写</a>，选择「长篇小说」新建作品，或在「角色对话」中添加试读好友。点分享按钮，选择「添加到主屏幕」，如有「作为网页 App 打开」请开启。首次联网载入后可离线试写，AI 回复需要联网、自备密钥并确认发送。主屏幕版和 Safari 的记录可能分开，请固定一个入口。请用虚构内容。无痕浏览、清除网站数据或系统回收空间可能导致记录丢失。长篇请在书架点「导入和备份」，好友在聊天列表点「备份」。目前没有可安装的 iPhone 原生包。</p></details>
         <details name="faq"><summary>支持哪些系统？怎样更新或卸载？</summary><p>下载 <a href="windows/">Windows 测试版</a>、<a href="mac/">Mac 测试版（按芯片选择）</a>和<a href="android/">安卓测试版</a>，点开即可查看各自的安装步骤。iPhone 可<a href="try/">网页试写</a>。各设备上的书稿不会自动同步。更新或卸载前请先备份。Windows 用户可以从<a href="https://github.com/DrizzleGig/magua-desktop/releases/latest">最新测试版</a>手动下载，或在「设置 → 应用」中找到 Magua Desktop，选择「卸载」。</p></details>
+        <details name="faq" id="npm"><summary>可以通过 npm 下载安装包吗？</summary><p>可以。已有 Node.js 20 或更新版本时，在希望保存安装包的目录运行 <code>npx magua-desktop@latest</code>。<a href="https://www.npmjs.com/package/magua-desktop">麻瓜下载工具</a>会按电脑平台下载并校验安装包。下载后请自行打开文件。普通安装直接点上方下载即可，无需 Node.js。</p></details>
         <details name="faq"><summary>怎样把旧桌面开发版的书稿带到桌面测试版？</summary><p>旧版 2.0 轻量客户端请在编辑器导出正文，再按文本导入。以下快照步骤只适用于兼容的旧桌面工程。请在原应用中逐个工作区保存快照并导出，再到桌面测试版对应模式的「设置 → 数据与备份」导入为副本，重启后选择副本。确认书稿无误前请保留原件。导出的备份是明文，请妥善保管。</p></details>
         <details name="faq"><summary>首页演示里的回答是实时生成的吗？</summary><p>所有对话和候选稿均为预写示例，用来体验创作流程。页面不调用模型，不需要账号或密钥。你在演示里改写的句子只保留在本页，刷新后会清空。</p></details>
         <details name="faq"><summary>能自己定情节，只让麻瓜帮忙推敲吗？</summary><p>可以。试试在演示里指定角色要做的事，或交给麻瓜选一个走向。两条路径都会先给出候选稿，你可以改写、保留原稿或撤销采纳。</p></details>
