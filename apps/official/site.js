@@ -29,7 +29,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('focusin', event => {
   if (!event.target.closest('.header')) setMenu(false);
 });
-const navItems = all('#links a');
+const navItems = all('#links a[href^="#"]');
 function highlightNav() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const active = bottom ? navItems.at(-1) :

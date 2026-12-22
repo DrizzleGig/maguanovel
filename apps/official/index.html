@@ -10,10 +10,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://formsubmit.co https://api.github.com; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/app.webp">
   <link rel="stylesheet" href="site.css?v=footer-1">
-  <link rel="stylesheet" href="community.css?v=footer-1">
+  <link rel="stylesheet" href="community.css?v=resources-1">
   <script defer src="downloads.js?v=1"></script>
   <script defer src="community.js?v=2-alpha4.2"></script>
-  <script defer src="site.js?v=1.0.1"></script>
+  <script defer src="site.js?v=resources-1"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -42,15 +42,16 @@
         <a href="#top" aria-current="location">概览</a>
         <a href="#spaces">创作模式</a>
         <a href="#first-steps">界面预览</a>
-        <a href="#taste">写作偏好</a>
-        <a href="#tools">插件与 Skill</a>
+        <a href="start/">快速入门</a>
+        <a href="changelog/">更新日志</a>
+        <a href="community/">开源社区</a>
         <a href="#feedback" class="menu-feedback">反馈与需求</a>
         <a href="#faq">常见问题</a>
       </nav>
       <div class="nav-actions">
         <a class="feedback-link" href="#feedback"><svg aria-hidden="true"><use href="#chat"/></svg>反馈<span>与需求</span></a>
         <button class="square" id="theme" aria-label="切换至深色外观" title="切换至深色外观"><svg><use href="#moon"/></svg></button>
-        <a class="btn compact" href="#download"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载与安装</a>
+        <a class="btn compact" href="download/"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载中心</a>
         <button class="square" id="toggle" aria-expanded="false" aria-controls="links" aria-label="展开导航"><svg><use href="#menu"/></svg></button>
       </div>
     </div>
@@ -59,7 +60,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="intro">
-          <div class="eyebrow"><i></i> <a href="#trials">麻瓜 2.0 公开测试</a><span></span><a href="#download-stats" class="count-link">累计下载 <b data-count="total">26</b> 次<small data-asof>（12/22）</small></a></div>
+          <div class="eyebrow"><i></i> <a href="#trials">麻瓜 2.0 公开测试</a><span></span><a href="#download-stats" class="count-link">累计下载 <b data-count="total">43</b> 次<small data-asof>（12/22）</small></a></div>
           <h1 id="headline">越写越懂你的<br>小说创作 <em>Agent</em></h1>
           <p>麻瓜回看前文找伏笔，从你的改稿里学写法。<br>下一章怎么写，你来定，也可以交给它推演。</p>
           <div class="cta">
@@ -153,7 +154,7 @@
           <article id="write">
             <blockquote>我把剑也换到了左手。<br>“师父，您先请。”</blockquote>
             <p>在「长篇小说」里新建作品，写下这场重逢。看到「已存本机」，回书架再读一遍。</p>
-            <a class="text-link" href="#trials">选择 2.0 测试版 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="start/">跟着写第一段 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
           <article id="chat-preview" hidden>
             <blockquote>裴舟，渡口最后一盏灯，是谁替你留的？</blockquote>
@@ -279,11 +280,11 @@
       </div>
       <div class="install">
         <div class="download-stats" id="download-stats">
-          <h3>安装包累计下载 <strong data-count="total">26</strong> 次</h3>
+          <h3>安装包累计下载 <strong data-count="total">43</strong> 次</h3>
           <dl>
-            <div><dt>Windows</dt><dd data-count="windows">15</dd></div>
-            <div><dt>Mac</dt><dd data-count="mac">5</dd></div>
-            <div><dt>安卓</dt><dd data-count="android">6</dd></div>
+            <div><dt>Windows</dt><dd data-count="windows">20</dd></div>
+            <div><dt>Mac</dt><dd data-count="mac">11</dd></div>
+            <div><dt>安卓</dt><dd data-count="android">12</dd></div>
           </dl>
           <p>统计 <a href="https://github.com/DrizzleGig/magua-desktop/releases">GitHub Releases</a> 历代正式版与测试版安装包的下载次数，含重复下载，不含网页试写。</p>
           <small data-update role="status">截至 2026 年 12 月 22 日</small>
@@ -365,18 +366,21 @@
       </div>
       <div class="foot-group">
         <h2>开始使用</h2>
-        <a href="#download">下载与安装</a>
+        <a href="download/">下载中心</a>
+        <a href="start/">快速入门</a>
         <a href="try/">网页试写</a>
       </div>
       <div class="foot-group">
         <h2>使用帮助</h2>
         <a href="#feedback">反馈与需求</a>
+        <a href="#faq">常见问题</a>
         <a href="policy.html">签名与隐私</a>
       </div>
       <div class="foot-group">
         <h2>开源项目</h2>
         <a href="https://github.com/DrizzleGig/magua-desktop">GitHub 仓库</a>
-        <a href="https://github.com/DrizzleGig/magua-desktop/releases">版本记录</a>
+        <a href="changelog/">更新日志</a>
+        <a href="community/">开源社区</a>
       </div>
       <a class="foot-top" href="#top">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
