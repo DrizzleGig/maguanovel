@@ -1,72 +1,47 @@
 'use strict';
 
-const theme = document.getElementById('theme');
-function setTheme(night) {
-  document.documentElement.toggleAttribute('data-night', night);
-  theme.title = night ? '切换至浅色外观' : '切换至深色外观';
-  theme.setAttribute('aria-label', theme.title);
-}
-try { setTheme(localStorage.getItem('magua.site.theme') === 'night'); } catch { setTheme(false); }
-theme.hidden = false;
-theme.onclick = () => {
-  const night = !document.documentElement.hasAttribute('data-night');
-  setTheme(night);
-  try { localStorage.setItem('magua.site.theme', night ? 'night' : 'day'); } catch {}
-};
+(() => {
+  const filters = document.querySelector('.log-filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const more = document.getElementById('more-releases');
+  const releases = [...document.querySelectorAll('#release-list details')];
+  const limit = 3;
 
-// All device sections remain visible without JavaScript. Links work with Back and Forward.
-const devices = [...document.querySelectorAll('[data-platform]')];
-if (devices.length) {
-  const agent = navigator.userAgent;
-  const apple = /Macintosh/.test(agent);
-  const initial = /Android/.test(agent) ? 'android'
-    : /iPhone|iPod|iPad/.test(agent) || (apple && navigator.maxTouchPoints > 1) ? 'iphone'
-    : apple ? 'mac' : 'windows';
-  function selectDevice() {
-    const verify = location.hash === '#verify';
-    if (verify) document.getElementById('verify').open = true;
-    const active = devices.find(item => item.hash === location.hash)
-      || devices.find(item => item.hash === '#' + (verify ? 'windows' : initial));
-    for (const link of devices) {
-      document.getElementById(link.hash.slice(1)).hidden = link !== active;
-      if (link === active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  for (const link of devices) {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      selectDevice();
-    });
-  }
-  window.addEventListener('hashchange', selectDevice);
-  selectDevice();
-}
-
-const filters = document.querySelector('[data-filters]');
-if (filters) {
-  const releases = [...document.querySelectorAll('[data-devices]')];
-  filters.hidden = false;
-  function filterHistory() {
-    const buttons = [...filters.querySelectorAll('button')];
-    const selected = buttons.find(button => button.value === location.hash.slice(1)) || buttons[0];
-    for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+  function showReleases(platform, expanded = false) {
+    const matches = releases.filter(row => platform === 'all' || row.dataset.devices.split(' ').includes(platform));
+    const visible = expanded ? matches : matches.slice(0, limit);
     for (const row of releases) {
-      row.hidden = selected !== buttons[0] && !row.dataset.devices.split(' ').includes(selected.value);
+      row.hidden = !visible.includes(row);
+      if (row.hidden) row.open = false;
     }
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === platform));
+    more.hidden = matches.length <= limit;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? '收起历史版本' : '查看全部 ' + matches.length + ' 条更新';
   }
-  filters.addEventListener('click', event => {
-    const target = event.target.closest('button');
-    if (target) location.hash = target.value;
-  });
-  window.addEventListener('hashchange', filterHistory);
-  filterHistory();
-}
+  filters.hidden = false;
+  for (const button of buttons) button.onclick = () => showReleases(button.value);
+  more.onclick = () => {
+    const expanded = more.getAttribute('aria-expanded') === 'true';
+    showReleases(filters.querySelector('[aria-pressed="true"]').value, !expanded);
+    if (expanded) document.getElementById('changelog').scrollIntoView();
+  };
 
-const copy = document.getElementById('copy-opening');
-if (copy) {
+  // Shared bookmarks from the former four pages can include a platform or a specific guide.
+  function followBookmark() {
+    const platform = buttons.find(button => location.hash === '#changelog-' + button.value);
+    if (platform) {
+      showReleases(platform.value);
+      document.getElementById('changelog').scrollIntoView();
+    }
+    const detail = document.getElementById(location.hash.slice(1));
+    if (detail?.matches('.edition details')) detail.open = true;
+  }
+  showReleases('all');
+  followBookmark();
+  window.addEventListener('hashchange', followBookmark);
+
+  const copy = document.getElementById('copy-opening');
   copy.hidden = false;
   copy.onclick = async () => {
     const passage = document.getElementById('opening');
@@ -79,4 +54,4 @@ if (copy) {
       status.textContent = '已选中，请手动复制。';
     }
   };
-}
+})();

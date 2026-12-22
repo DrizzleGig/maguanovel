@@ -29,13 +29,16 @@ document.addEventListener('keydown', event => {
 document.addEventListener('focusin', event => {
   if (!event.target.closest('.header')) setMenu(false);
 });
-const navItems = all('#links a[href^="#"]');
+const navItems = all('.header a[href^="#"]:not(.brand)');
+const sections = [$('#top'), ...all('main > section[id]')];
 function highlightNav() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const active = bottom ? navItems.at(-1) :
-    navItems.filter(link => $(link.hash).getBoundingClientRect().top <= 110).at(-1) || navItems[0];
-  navItems.forEach(link => link === active
-    ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+  const active = bottom ? sections.at(-1) :
+    sections.filter(section => section.getBoundingClientRect().top <= 110).at(-1) || sections[0];
+  for (const link of navItems) {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
 window.addEventListener('scroll', highlightNav, {passive:true});
 window.addEventListener('resize', highlightNav);

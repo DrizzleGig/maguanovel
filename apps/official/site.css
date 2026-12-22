@@ -106,7 +106,7 @@ h1 em{font-family:var(--latin);letter-spacing:-.045em;font-weight:600;color:var(
 .detail{color:var(--muted);font-size:14px;line-height:1.75}
 .detail span{display:inline-block}
 .extensions{background:var(--soft)}
-.toolbox,.questions{display:grid;grid-template-columns:43% 48%;align-items:center;justify-content:space-between;padding:90px 3%}
+.toolbox,.questions{display:grid;grid-template-columns:43% 48%;align-items:center;justify-content:space-between;padding:clamp(36px,4vw,60px) 3%}
 .kicker{margin-bottom:17px;gap:8px}
 .lead{margin:20px 0;font-size:16px}
 .toolbox .text-link,.answers a{color:var(--purple)}
@@ -181,16 +181,18 @@ label{font-weight:550;display:block;margin-top:18px}
  .reply,.branches{margin-left:0}.ask{margin-bottom:14px;font-size:13px;padding:9px 12px}
  .branches{gap:8px;margin-top:16px}.branches button{font-size:13px;padding:8px 10px}
  .cards{grid-template-columns:1fr 1fr;gap:18px}.detail{font-size:14px}
- .modes{padding:32px 0 48px}.toolbox{padding-block:66px;grid-template-columns:43% 51%}
+ .modes{padding:32px 0 48px}.toolbox{padding-block:40px;grid-template-columns:43% 51%}
  .recipe{padding:20px}.recipe li{font-size:14px}.questions{padding-block:70px}
 }
-@media (max-width:780px){
- :root{--bar:64px}.wrap{width:89.4%}.nav-actions{gap:10px}
+@media (max-width:1099px){
  #toggle{display:inline-flex}
  nav{display:none;position:absolute;top:100%;background:var(--sheet);left:0;right:0;box-shadow:0 22px 36px #28203a19;padding:10px 5.3% 20px}
  nav[data-open]{display:grid;gap:0}
  nav a{line-height:50px;font-size:16px;border-bottom:1px solid var(--line)}
  nav a[aria-current]::after{display:none}
+}
+@media (max-width:780px){
+ :root{--bar:64px}.wrap{width:89.4%}.nav-actions{gap:10px}
  .hero-grid{display:flex;flex-direction:column;align-items:center;padding:52px 0 38px}
  .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
  .eyebrow{font-size:13px}.eyebrow::after{content:"";width:29px;height:2px;background:var(--accent)}
@@ -202,7 +204,7 @@ label{font-weight:550;display:block;margin-top:18px}
  .reply,.branches{margin-left:32px}.ask{font-size:14px}
  .section-title p{font-size:14px;text-wrap:balance;margin:9px auto 0;max-width:26em}
  .section-title h2{gap:16px}.section-title{margin-bottom:26px}
- .toolbox,.questions{display:block;padding-block:54px}
+ .toolbox,.questions{display:block;padding-block:32px}
  .recipe{margin-top:32px}.questions h2{margin:0 0 14px}
  .foot{grid-template-columns:repeat(3,1fr);gap:20px 10px;padding:22px 0 calc(18px + env(safe-area-inset-bottom))}
  .foot-brand{grid-column:1/3;grid-row:1;display:flex;align-items:center;gap:16px}
@@ -255,7 +257,7 @@ label{font-weight:550;display:block;margin-top:18px}
 .reply p,.intro>p{text-wrap:balance}
 #added{overflow-wrap:anywhere}
 /* Style comparison */
-.taste{padding:68px 0 90px;border-top:1px solid var(--line)}
+.taste{padding:clamp(34px,3.4vw,50px) 0;border-top:1px solid var(--line)}
 .taste .section-title .kicker{margin-top:0;margin-bottom:14px;color:var(--purple)}
 .comparison{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;max-width:1020px;margin:auto}
 .versions{display:grid;gap:16px}
@@ -277,7 +279,7 @@ label{font-weight:550;display:block;margin-top:18px}
  .nav-actions{gap:6px}.nav-actions .compact{padding-inline:11px}
 }
 @media(max-width:780px){
- .taste{padding:48px 0}
+ .taste{padding:30px 0}
  .comparison{display:block}.versions{gap:10px}.versions button{font-size:16px;padding:14px 18px}
  .next-scene{margin-top:26px;padding-inline:8px}#echo{font-size:17px}.disclaimer{font-size:12px}
  .taste h2{font-size:clamp(20px,5.9vw,29px)}
@@ -288,19 +290,8 @@ label{font-weight:550;display:block;margin-top:18px}
 .release-links a{white-space:nowrap}
 .release-links a+a{display:inline-flex;align-items:center;gap:16px}
 .release-links a+a::before{content:"";height:12px;width:1px;background:color-mix(in srgb,var(--muted) 35%,transparent)}
-.release-links a:hover,.install a:hover,.answers a:hover,.policy a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
-.download{display:grid;grid-template-columns:42% 52%;align-items:center;justify-content:space-between;padding:86px 3%;border-bottom:1px solid var(--line)}
-.download h2{margin:12px 0 16px;font-family:var(--latin);font-size:clamp(36px,3.5vw,50px);letter-spacing:-.02em}
-.download>div>p:not(.kicker),.install{color:var(--muted);line-height:1.9}
-.download .btn{margin-top:26px}
-.install{min-width:0;border-radius:20px;padding:30px 34px;border:1px solid var(--line);font-size:15px;background:var(--sheet);box-shadow:var(--shadow)}
-.install h3{display:flex;align-items:center;gap:9px;color:var(--ink);font:600 18px/1.5 var(--sans);margin-bottom:14px}
-.install h3 svg,.install a,.policy a{color:var(--purple)}
-.install code{display:block;background:var(--soft);color:var(--ink);font:14px/1.7 Consolas,monospace;padding:12px 15px;border-radius:9px;margin:14px 0;overflow-wrap:anywhere;user-select:all}
-.install summary,.policy-link{font-size:14px}
-.install summary{padding:14px 0;color:var(--ink)}
-.install details code{margin-top:0}
-.policy-link{display:inline-block;margin-top:16px}
+.release-links a:hover,.answers a:hover,.policy a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+.policy a{color:var(--purple)}
 .policy{max-width:740px;padding-block:64px 86px}
 .policy h1{font-size:clamp(30px,4vw,44px);margin:0 0 20px;letter-spacing:.01em}
 .policy h2{font-size:24px;margin:38px 0 12px}
@@ -309,42 +300,32 @@ label{font-weight:550;display:block;margin-top:18px}
 .policy ul{padding-left:22px}
 .policy .policy-lead{padding:18px 22px;background:var(--soft);border-radius:14px;color:var(--ink)}
 @media(max-width:1160px){
- .download{padding-inline:0}.install{padding:24px}
  .release-links{gap:0 12px}.release-links a+a{gap:12px}
 }
 @media(max-width:960px){
- .download{grid-template-columns:44% 53%}.download .kicker{font-size:12px}
  .release-links{font-size:12px;gap:0 9px}.release-links a+a{gap:9px}
- .install{font-size:14px;padding:20px}
 }
 @media(max-width:780px){
- .download{display:block;padding-block:56px}.download>div:first-child{text-align:center}
- .download h2{margin-block:8px}.install{margin-top:32px}
  .release-links{justify-content:center;margin-top:13px}
  .policy{padding-block:42px}.policy p,.policy li{font-size:15px}
 }
 @media(max-width:490px){
- .install h3{font-size:16px}.install code{font-size:13px}
- .download .btn{height:46px;font-size:14px}.release-links{gap:0 8px}.release-links a+a{gap:8px}
+ .release-links{gap:0 8px}.release-links a+a{gap:8px}
 }
 /* Platform downloads. Each file is a plain link, including when JavaScript is off. */
-.trial-links,.trial-links a,.trial-list a{display:flex;align-items:center;flex-wrap:wrap}
+.trial-links,.trial-links a{display:flex;align-items:center;flex-wrap:wrap}
 .trial-links{margin-top:10px;gap:0 20px;font-size:14px;color:var(--purple)}
-.trial-links a,.trial-list a{min-height:44px;gap:6px;font-weight:600}
-.trial-links a:last-child,.trial-list .trial-guide{font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
-.trial-links a:hover,.trial-list a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
-.trial-list{margin-top:26px;text-align:left;scroll-margin-top:24px}
-.trial-list>div{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--line);padding:10px 0 15px}
-.trial-list .trial-download{color:var(--purple)}
-.trial-list small{grid-column:1/-1;line-height:1.7;color:var(--muted);font-size:13px}
+.trial-links a{min-height:44px;gap:6px;font-weight:600}
+.trial-links a:last-child{font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.trial-links a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+
 @media(max-width:960px){
- .trial-links{gap:0 14px}.trial-list .trial-download{font-size:15px}
- .download .btn{padding-inline:16px;font-size:15px}
+ .trial-links{gap:0 14px}
 }
 @media(max-width:780px){
- .trial-links{justify-content:center}.trial-list{max-width:440px;margin-inline:auto}
+ .trial-links{justify-content:center}
 }
 @media(max-width:365px){
  .trial-links,.trial-links a:last-child{font-size:13px}.trial-links{gap:0 10px}
- .trial-links a{gap:4px}.download .btn{padding-inline:10px;font-size:14px}
+ .trial-links a{gap:4px}
 }

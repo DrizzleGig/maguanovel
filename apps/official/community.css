@@ -1,6 +1,6 @@
 /* Face the mascot toward the wordmark in both home page brand links. */
 #top > :is(.header,footer) .brand img{transform:scaleX(-1)}
-#links{margin-left:0;gap:clamp(14px,2vw,34px)}
+#links{margin-left:0;gap:clamp(12px,1.28vw,22px)}
 #links .menu-feedback,.letter [hidden],.first-steps [hidden]{display:none}
 .feedback-link,.repo-link{min-height:40px;display:inline-flex;align-items:center;color:var(--purple);white-space:nowrap;font-size:14px;font-weight:600}
 .feedback-link svg,.repo-link svg{margin-right:6px}
@@ -8,8 +8,7 @@
 .release-links a.repo-link:before{margin-right:10px}
 .repo-link svg{fill:color-mix(in srgb,var(--gold) 28%,transparent);stroke:var(--gold);width:17px;height:17px}
 .feedback-link:hover,.repo-link:hover{text-decoration:underline;text-underline-offset:4px}
-.trial-list>p,.install .trial-info{font-size:14px;color:var(--muted);margin:8px 0 18px}
-.first-steps,.feedback{display:grid;grid-template-columns:40% 52%;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:clamp(52px,7vw,100px) 3%}
+.first-steps,.feedback{display:grid;grid-template-columns:40% 52%;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:clamp(32px,3.6vw,52px) 3%}
 .first-steps>div,.feedback>div,.letter,.letter fieldset{min-width:0}
 .first-steps>div>p:not(.kicker),.feedback>div>p:not(.kicker),.story-page article>p:not(.kicker){margin:17px 0;color:var(--muted);line-height:1.95}
 .path-buttons,.topics{display:flex;gap:10px;flex-wrap:wrap}
@@ -41,15 +40,11 @@
 @media (max-width:1090px){
   #links{gap:14px}.nav-actions{gap:9px}
 }
-@media (min-width:781px) and (max-width:930px){
-  #links a:first-child,.feedback-link svg{display:none}
-  #links{gap:12px}
-}
+
 @media (max-width:960px){
   .feedback{grid-template-columns:41% 55%;padding-inline:0}
 }
 @media (max-width:780px){
-  #links .menu-feedback{display:block}#links{gap:0}
   .feedback{grid-template-columns:minmax(0,1fr);gap:24px}
   .feedback>div{padding-top:0}.feedback>div>p:not(.kicker){margin:8px 0}
   .letter{padding:22px}
@@ -90,7 +85,7 @@
 }
 
 /* Compare the app window and the browser layout at their original aspect ratios. */
-.first-steps{grid-template-columns:32% 64%;border-top:1px solid var(--line);border-bottom:0;padding:clamp(44px,5.5vw,76px) 0}
+.first-steps{grid-template-columns:32% 64%;border-top:1px solid var(--line);padding:clamp(28px,3vw,44px) 0}
 .first-steps h2{margin-top:12px;font-size:clamp(27px,2.4vw,36px);text-wrap:balance}
 .first-steps .path-buttons{gap:8px}
 .first-steps .path-buttons button{padding-inline:12px}
@@ -130,11 +125,7 @@ body:has(#viewer[open]){overflow:hidden}
 .answers details{scroll-margin-top:14px}
 .answers details p{font-size:14px;padding:0 8px 14px 0;line-height:1.8}
 .answers a{color:var(--purple)}
-@media(min-width:781px) and (max-width:1050px){
-  #links a:first-child{display:none}
-  #links{gap:12px}
-  .nav-actions{gap:6px}
-}
+
 @media(min-width:781px) and (max-width:920px){
   .eyebrow i{display:none}
 }
@@ -143,7 +134,6 @@ body:has(#viewer[open]){overflow:hidden}
   .screens figcaption{font-size:12px}
 }
 @media(max-width:780px){
-  #links{max-height:calc(100dvh - var(--bar));overflow:auto}
   .first-steps{grid-template-columns:1fr;gap:20px}
   .first-steps h2 br{display:none}
   .first-steps h2{font-size:clamp(21px,5.4vw,28px)}
@@ -162,9 +152,6 @@ body:has(#viewer[open]){overflow:hidden}
   .screens figcaption{font-size:11px;line-height:1.5;margin-top:9px}
 }
 
-@media(min-width:781px) and (max-width:840px){
-  #links a[href="#faq"]{display:none}
-}
 @media(min-width:491px) and (max-width:555px){
   .feedback-link svg,.nav-actions .btn svg{display:none}
   .nav-actions{gap:6px}
@@ -177,6 +164,17 @@ body:has(#viewer[open]){overflow:hidden}
   .feedback-link span{display:none}
 }
 
-@media(min-width:781px) and (max-width:960px){
-  #links a[href="#first-steps"]{display:none}
+@media(min-width:1100px){
+  #links a[href="#top"]{display:none}
+}
+@media(min-width:1100px) and (max-width:1279px){
+  .nav.wrap{width:95%}
+  .nav-actions{gap:10px}
+  #links{gap:12px}
+  #links a{font-size:14px}
+}
+@media(max-width:1099px){
+  #links{gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:calc(100dvh - var(--bar));overflow:auto}
+  #links .menu-feedback{display:block}
+  #links a{line-height:46px;font-size:15px}
 }
