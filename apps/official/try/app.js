@@ -65,17 +65,22 @@ async function persist(){
   if(writing) return saving
   writing=true
   saving=(async()=>{
-    while(pending) {
-      const tick=pending
-      const generation=db.generation+1
-      const text=JSON.stringify({...db,generation})
-      await call('save',{text,base:db.generation})
-      db.generation=generation
-      if(tick===pending) pending=0
-      fault=''
-    }
-  })().catch(()=>{fault='保存失败，文字仍在本页。请复制保留或点此重试';error(fault)})
-    .finally(()=>{writing=false;status()})
+    // Finish the write loop and release its lock in the same turn.
+    try{
+      while(pending) {
+        const tick=pending
+        const generation=db.generation+1
+        const text=JSON.stringify({...db,generation})
+        await call('save',{text,base:db.generation})
+        db.generation=generation
+        if(tick===pending) pending=0
+        fault=''
+      }
+    }catch{
+      fault='保存失败，文字仍在本页。请复制保留或点此重试'
+      error(fault)
+    }finally{writing=false;status()}
+  })()
   return saving
 }
 function dirty(){
@@ -88,8 +93,10 @@ if(window.maguaBrowser)window.addEventListener('beforeunload',event=>{
   event.returnValue=true
 })
 async function flush(){
-  if(pending) await persist()
-  if(pending) throw Error(fault || '请等本次保存结束')
+  while(pending){
+    await persist()
+    if(fault)throw Error(fault)
+  }
 }
 function sheet(title,body){
   pageNo++;clearTimeout(pulse)
@@ -734,7 +741,7 @@ function home(){
   mode=db=project=current=undefined
   key=''
   screenRoot.innerHTML='<div class="brand"><img alt="" src="magua.png">麻瓜<small>'+(window.maguaPlatform||'2.0 · 联动测试')+'</small></div><section class="home"><h1>今天，想从哪里开始？</h1><p class="muted">'+(window.maguaBrowser&&!accountAPI?'作品留在本机。可手写，也可自备密钥请角色回复。':'选一个创作空间，接着上次写。')+'</p><div class="tiles">'+modes.map((m,i)=>
-    button('enter','<i class="art '+m+'"></i><span>'+icon(m)+space[m][0]+'</span><small>'+space[m][1]+'</small>','tile',i)).join('')+'</div>'+(companion?'<div class="row account">'+button('cloud:devices',accountLabel())+(identity&&windows&&window.MaguaNative.embedded?button('cloud:receive','查看桌面副本','flat'):'')+'<small id="accountStatus" role="status">'+(identity?(accountAPI?scopes.map(k=>space[k][0]+' · '+notices[k]).join(' / '):'账号 '+short(identity.uid)+' · 手动同步'):'本机书架')+'</small></div>':'<small>四个空间独立保存 · 资料仅在本机</small>')+'</section>'
+    button('enter','<span>'+icon(m)+space[m][0]+icon('next')+'</span><small>'+space[m][1]+'</small>','tile',i)).join('')+'</div>'+(companion?'<div class="row account">'+button('cloud:devices',accountLabel())+(identity&&windows&&window.MaguaNative.embedded?button('cloud:receive','查看桌面副本','flat'):'')+'<small id="accountStatus" role="status">'+(identity?(accountAPI?scopes.map(k=>space[k][0]+' · '+notices[k]).join(' / '):'账号 '+short(identity.uid)+' · 手动同步'):'本机书架')+'</small></div>':'<small>四个空间独立保存 · 资料仅在本机</small>')+'</section>'
   if(window.maguaBrowser){
     const links=document.createElement('p')
     links.className='web-links'
