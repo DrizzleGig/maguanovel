@@ -288,7 +288,7 @@
         <p>账号服务尚未开放。当前请在一台设备上用虚构内容测试。正式版和旧测试版的资料不会自动迁入，请保留原应用和备份。</p>
         <details>
           <summary>怎样选版本和核对安装包？</summary>
-          <p>Windows 2.0 现为完整桌面测试版。从「长篇小说」直接写书，点「角色对话」找好友或建群。安卓可在本机写作、聊天和保存记忆。Mac 请按芯片和版本查看安装说明。</p>
+          <p>Windows 和 Mac 的 2.0 测试版均为完整桌面版。从「长篇小说」直接写书，点「角色对话」找好友或建群。安卓可在本机写作、聊天和保存记忆。</p>
           <p>Mac 请在苹果菜单的「关于本机」核对芯片，两个桌面包都需 macOS 13 或更新版本，只有临时签名。<a href="mac/">更多 Mac 安装说明</a></p>
           <p>仅从项目的 GitHub Releases 下载。若文件校验不一致或系统拦截，请停止安装，保留系统防护并<a href="#feedback">反馈问题</a>。<a href="policy.html">签名与隐私</a></p>
         </details>
@@ -315,21 +315,21 @@
           </details>
         </div>
         <div class="edition" id="mac">
-          <div><h3>Mac · Apple M 系列</h3><span>2.0.0-alpha.3 · ARM64 · 313.9 MB · 未公证</span></div>
-          <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.3-arm64/magua-2.0.0-alpha.3-mac-arm64-unsigned.dmg" aria-label="下载Mac · Apple M 系列 DMG"><svg aria-hidden="true"><use href="#download-icon"/></svg>DMG</a>
+          <div><h3>Mac · Apple M 系列</h3><span>2.0.0-alpha.5 · ARM64 · 314.0 MB · 未公证</span></div>
+          <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.5-arm64/magua-2.0.0-alpha.5-mac-arm64-unsigned.dmg" aria-label="下载Mac · Apple M 系列 DMG"><svg aria-hidden="true"><use href="#download-icon"/></svg>DMG</a>
           <details id="mac-install">
             <summary aria-label="Mac · Apple M 系列安装与校验">安装<span>与校验</span></summary>
-            <p>适用于 Apple M 系列芯片，需 macOS 13 或更新版本。双击 DMG，将 Magua 拖到「应用程序」，请保留已有同名应用。在「观月」菜单打开好友聊天与随身书架。</p>
-            <div class="inline-actions"><a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.3-arm64/SHA256SUMS.txt">SHA-256 校验文件</a><a href="mac/#install">安装与测试指南</a></div>
+            <p>适用于 Apple M 系列芯片，需 macOS 13 或更新版本。双击 DMG，将 Magua 拖到「应用程序」，请保留已有同名应用。在首页选「角色对话」添加好友。</p>
+            <div class="inline-actions"><a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.5-arm64/SHA256SUMS.txt">SHA-256 校验文件</a><a href="mac/#install">安装与测试指南</a></div>
           </details>
         </div>
         <div class="edition" id="intel">
-          <div><h3>Mac · Intel</h3><span>2.0.0-alpha.3 · x64 · 337.2 MB · 未公证</span></div>
-          <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.3-x64/magua-2.0.0-alpha.3-mac-x64-unsigned.dmg" aria-label="下载Mac · Intel DMG"><svg aria-hidden="true"><use href="#download-icon"/></svg>DMG</a>
+          <div><h3>Mac · Intel</h3><span>2.0.0-alpha.5 · x64 · 337.4 MB · 未公证</span></div>
+          <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.5-x64/magua-2.0.0-alpha.5-mac-x64-unsigned.dmg" aria-label="下载Mac · Intel DMG"><svg aria-hidden="true"><use href="#download-icon"/></svg>DMG</a>
           <details>
             <summary aria-label="Mac · Intel安装与校验">安装<span>与校验</span></summary>
-            <p>适用于 Intel 处理器，需 macOS 13 或更新版本。双击 DMG，将 Magua 拖到「应用程序」，请保留已有同名应用。主书库与随身书架分开保存。</p>
-            <div class="inline-actions"><a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.3-x64/SHA256SUMS.txt">SHA-256 校验文件</a><a href="mac/#install">安装与测试指南</a></div>
+            <p>适用于 Intel 处理器，需 macOS 13 或更新版本。双击 DMG，将 Magua 拖到「应用程序」，请保留已有同名应用。在首页选「角色对话」添加好友。</p>
+            <div class="inline-actions"><a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.5-x64/SHA256SUMS.txt">SHA-256 校验文件</a><a href="mac/#install">安装与测试指南</a></div>
           </details>
         </div>
         <div class="edition" id="android">
@@ -365,6 +365,10 @@
       </div>
       <div>
         <div id="release-list">
+          <details data-devices="mac" name="release">
+            <summary><span><small><time datetime="2026-12-22">2026.12.22</time> · Mac · 2.0.0-alpha.5</small>从桌面首页直接写作或找好友</span></summary>
+            <p>Mac 与 Windows 使用同一版桌面代码。首页四张卡片已去掉插图。点「长篇小说」续写，点「角色对话」找好友、建群或保存约定。账号服务尚未对外开放。请按芯片选择 <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/macos-2.0.0-alpha.5-arm64">Apple M 系列版</a> 或 <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/macos-2.0.0-alpha.5-x64">Intel 版</a>。</p>
+          </details>
           <details data-devices="windows android" name="release">
             <summary><span><small><time datetime="2026-12-22">2026.12.22</time> · Windows 和安卓 · 2.0.0-alpha.5</small>从四张卡片直接开始写作或聊天</span></summary>
             <p>Windows 现已提供完整桌面测试版。进入长篇写作，或直接进角色对话找好友、建群和保存约定。Windows、安卓与网页的四张入口卡已去掉插图。账号入口可检查服务状态，跨设备同步尚未对外开放。 <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/v2.0.0-alpha.5">发行说明与安装包</a></p>
