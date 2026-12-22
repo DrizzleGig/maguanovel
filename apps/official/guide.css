@@ -16,7 +16,7 @@
 .guide p,.guide li{text-wrap:pretty;overflow-wrap:anywhere}
 .edition p,.steps p{color:var(--muted)}
 .guide .btn{margin-top:24px;width:100%;background:linear-gradient(118deg,#7844dc,#5e38ca)}
-#format{margin:10px 0 18px;text-align:center;font-size:14px}
+#format,#intel-format{margin:10px 0 18px;text-align:center;font-size:14px}
 #warning,.aside-note{font-size:14px;line-height:1.85}
 #warning a{white-space:nowrap;color:var(--purple);text-decoration:underline;text-underline-offset:3px}
 .steps section+section{margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
@@ -40,7 +40,7 @@
  .guide h1{margin:18px 0 8px;font-size:clamp(26px,6vw,32px)}
  .edition{margin-bottom:28px}
  .guide .btn{margin-top:18px}
- #format{margin:7px 0 12px}
+ #format,#intel-format{margin:7px 0 12px}
  .guide-links{font-size:14px}
 }
 @media(max-width:490px){

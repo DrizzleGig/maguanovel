@@ -16,7 +16,7 @@
     const original = primary.href;
     primary.href = trial.href;
     primary.lastChild.textContent = android ? '下载安卓测试版' : '选择 Mac 测试版';
-    info.textContent = android ? '安卓 8.0+ · 9.8 MB · 测试签名' : 'Intel 桌面版 · M 系列轻量版 · 未公证';
+    info.textContent = android ? '安卓 8.0+ · 9.8 MB · 测试签名' : 'M 系列与 Intel 桌面版 · 未公证';
     notes.href = android ? 'android/' : 'mac/#install';
     notes.textContent = '安装指南';
     trial.href = original;
