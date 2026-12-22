@@ -41,8 +41,29 @@
     button.addEventListener('click', () => {
       for (const path of paths) {
         path.setAttribute('aria-pressed', String(button === path));
-        document.getElementById(path.getAttribute('aria-controls')).hidden = button !== path;
+        for (const id of path.getAttribute('aria-controls').split(' ')) {
+          document.getElementById(id).hidden = button !== path;
+        }
       }
+    });
+  }
+
+  const viewer = document.getElementById('viewer');
+  if (typeof viewer.showModal === 'function') {
+    for (const link of document.querySelectorAll('.screens a')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = viewer.querySelector('img');
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        document.getElementById('viewer-title').textContent = link.nextElementSibling.textContent;
+        viewer.showModal();
+      });
+    }
+    viewer.querySelector('button').onclick = () => viewer.close();
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
     });
   }
 
