@@ -79,7 +79,7 @@
           <div class="trial-links">
             <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.5/magua-2.0.0-alpha.5-win-x64-unsigned.exe"><svg aria-hidden="true"><use href="#download-icon"/></svg>Windows 测试版</a>
             <a href="#mac" aria-label="选择 Mac 测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>Mac 测试版</a>
-            <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.5/Magua-2.0.0-alpha.5-Android-public.apk" aria-label="下载安卓测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>安卓测试版</a>
+            <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/android-2.0.0-alpha.6/Magua-2.0.0-alpha.6-Android-public.apk" aria-label="下载安卓测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>安卓测试版</a>
             <a href="#trials">怎么安装</a>
           </div>
         </div>
@@ -333,12 +333,12 @@
           </details>
         </div>
         <div class="edition" id="android">
-          <div><h3>安卓测试版</h3><span>2.0.0-alpha.5 · 安卓 8.0+ · 9.8 MB · 测试签名</span></div>
-          <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.5/Magua-2.0.0-alpha.5-Android-public.apk" aria-label="下载安卓测试版 APK"><svg aria-hidden="true"><use href="#download-icon"/></svg>APK</a>
+          <div><h3>安卓测试版</h3><span>2.0.0-alpha.6 · 安卓 8.0+ · 9.8 MB · 测试签名</span></div>
+          <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/android-2.0.0-alpha.6/Magua-2.0.0-alpha.6-Android-public.apk" aria-label="下载安卓测试版 APK"><svg aria-hidden="true"><use href="#download-icon"/></svg>APK</a>
           <details id="android-install">
             <summary aria-label="安卓测试版安装与校验">安装<span>与校验</span></summary>
             <p>核对文件后点「安装」，装好后打开「麻瓜」。若提示签名冲突，请停止安装，保留原应用和书稿。</p>
-            <div class="inline-actions"><a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.5/SHA256SUMS.txt">SHA-256 校验文件</a><a href="android/">安装与测试指南</a></div>
+            <div class="inline-actions"><a href="https://github.com/DrizzleGig/magua-desktop/releases/download/android-2.0.0-alpha.6/SHA256SUMS.txt">SHA-256 校验文件</a><a href="android/">安装与测试指南</a></div>
           </details>
         </div>
         <div class="edition" id="iphone">
@@ -365,6 +365,10 @@
       </div>
       <div>
         <div id="release-list">
+          <details data-devices="android" name="release">
+            <summary><span><small><time datetime="2026-12-23">2026.12.23</time> · 安卓 · 2.0.0-alpha.6</small>让好友记住你的称呼，发自己的表情</span></summary>
+            <p>私聊点叶片开启自动记忆，随时查看来源、更正或清空。点笑脸从图片添加表情。预览后可勾选自动接话，最多额外请求 5 次，每次可能计费。请先备份，账号同步尚未开放。 <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/android-2.0.0-alpha.6">安卓发行说明与安装包</a></p>
+          </details>
           <details data-devices="mac" name="release">
             <summary><span><small><time datetime="2026-12-22">2026.12.22</time> · Mac · 2.0.0-alpha.5</small>从桌面首页直接写作或找好友</span></summary>
             <p>Mac 与 Windows 使用同一版桌面代码。首页四张卡片已去掉插图。点「长篇小说」续写，点「角色对话」找好友、建群或保存约定。账号服务尚未对外开放。请按芯片选择 <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/macos-2.0.0-alpha.5-arm64">Apple M 系列版</a> 或 <a href="https://github.com/DrizzleGig/magua-desktop/releases/tag/macos-2.0.0-alpha.5-x64">Intel 版</a>。</p>
@@ -498,7 +502,7 @@
         <details name="faq"><summary>首页演示里的回答是实时生成的吗？</summary><p>所有对话和候选稿均为预写示例，用来体验创作流程。页面不调用模型，不需要账号或密钥。你在演示里改写的句子只保留在本页，刷新后会清空。</p></details>
         <details name="faq"><summary>能自己定情节，只让麻瓜帮忙推敲吗？</summary><p>可以。试试在演示里指定角色要做的事，或交给麻瓜选一个走向。两条路径都会先给出候选稿，你可以改写、保留原稿或撤销采纳。</p></details>
         <details name="faq"><summary>使用模型要收费吗？哪些内容会发给模型？</summary><p>本地写作无需模型账号。使用在线模型时，你需要自行配置服务，费用由服务商按账号计收。请求可能包含选段、相关上下文、任务提示和工具说明。请先核对服务商与引用范围。<a href="policy.html#privacy">了解数据与隐私</a></p></details>
-        <details name="faq"><summary>2.0 测试版怎样添加角色好友？</summary><p>打开「角色对话」，选择「添加朋友」。选一本试读作品或导入可用的 TXT，选好角色和起始章节，点「添加并聊天」。每天多读的章节数设为 0 时，阅读进度暂停。你也可以发起群聊。Windows、安卓和网页可在好友设置中改备注、换背景。在私聊里点叶片图标编辑长期记忆，点笑脸发表情。网页试写里，点笑脸再选「从图片添加」，就能用自己的表情。私聊点叶片，选「从现在开始记住」，可查看、纠正或删除自动记忆。</p><p>网页点「请回复」可预览将要发送给 DeepSeek 的内容。默认逐次确认。勾选「接下来自动接话」后，本次聊天里每发一条文字可再请好友回复一次，最多 5 次，可能按次计费。点输入框上方的提示即可关闭。</p></details>
+        <details name="faq"><summary>2.0 测试版怎样添加角色好友？</summary><p>打开「角色对话」，选择「添加朋友」。选一本试读作品或导入可用的 TXT，选好角色和起始章节，点「添加并聊天」。每天多读的章节数设为 0 时，阅读进度暂停。你也可以发起群聊。Windows、安卓和网页可在好友设置中改备注、换背景。在私聊里点叶片图标编辑长期记忆，点笑脸发表情。在安卓 alpha.6 或网页试写里，点笑脸再选「从图片添加」，就能用自己的表情。私聊点叶片，选「从现在开始记住」，可查看、纠正或删除自动记忆。</p><p>网页点「请回复」可预览将要发送给 DeepSeek 的内容。默认逐次确认。勾选「接下来自动接话」后，本次聊天里每发一条文字可再请好友回复一次，最多 5 次，可能按次计费。点输入框上方的提示即可关闭。</p></details>
         <details name="faq"><summary>插件和 Skill 有什么区别？</summary><p>插件给麻瓜添加工具，例如从多章正文里找出称呼变化。Skill 告诉麻瓜怎样使用工具、按什么标准判断和怎样呈现结果。官网的试跑使用固定样例，暂不提供安装。</p></details>
       </div>
     </section>
