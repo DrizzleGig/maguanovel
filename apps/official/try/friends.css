@@ -116,3 +116,11 @@ button:disabled{opacity:.6}
 .stickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tileSticker{height:auto;padding:6px 0;border-radius:14px;background:#f2f6f3}.sticker{display:flex;align-items:center;flex-direction:column;max-width:100%;font-size:14px;font-weight:650;line-height:1.5}.sticker svg{width:88px;max-width:100%;height:auto}.thread .sticker{padding:4px 6px;color:#293f37;text-shadow:1px 1px 2px white,-1px -1px 2px white}#memo{min-height:100px;resize:vertical}
 
 .listen{padding:5px 8px;color:#484568;font-size:13px;background:#ffffffe6;border-radius:12px;margin-top:3px}@media(max-width:430px){.composer .row{flex-wrap:wrap;gap:2px}.composer .ic{width:36px;height:40px}.composer .primary,.composer .tint{padding:9px}.composer .row .fill{min-width:0}}
+
+.stamp{display:block;width:120px;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:14px;margin:0 auto}
+.stampLink{padding:0;background:transparent;max-width:124px}
+.tileSticker .stamp{width:76px;margin:0 auto 6px}
+.tileSticker small{display:block;overflow-wrap:anywhere;padding:0 4px}
+.autoOff{display:block;padding:6px 12px;background:#eeedf9;color:#494171;font-size:13px;border-radius:14px;margin:0 auto 6px}
+.marked .bubble{outline:3px solid #a08046;outline-offset:2px}
+#partial{overflow:auto;max-height:28vh;white-space:pre-wrap}

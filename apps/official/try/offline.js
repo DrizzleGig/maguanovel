@@ -1,4 +1,4 @@
-const build='magua-try-static-1ed4cb5f2a8f6ab8fb87'
+const build='magua-try-static-44c236ba7d77d0d0644e'
 // Only cache this scope's named UI resources. No API, user content or query strings.
 const files=['./','index.html','app.js','book.js','bridge.js','friends.js','friends.css','app.css','magua.png','launcher-atlas.png','ferry.png','roleplay-scene.png','manifest.webmanifest']
 const allowed=new Set(files.map(f=>new URL(f,self.registration.scope).href))
