@@ -27,6 +27,12 @@ pnpm dev        # 启动 web 演示
 pnpm typecheck
 ```
 
+## 官网累计下载量
+
+在更新官网下载链接、替换或下架安装包前，用已登录 GitHub CLI 的维护账号运行 `node scripts/snapshot-downloads.mjs`，把首页的历史统计与本次官网改动一起提交。下架后可在保留草稿的情况下再次运行，补齐下架前最后的下载。用 `node --test scripts/downloads.test.mjs` 核对累计数。
+
+统计按 GitHub 安装包 ID 记录历次最高下载数。公开接口不再返回的文件仍参与累计。仅已收录的文件可从草稿更新次数。彻底删除附件前务必先保存计数，删除后无法从 GitHub 补查。
+
 ## 状态
 
 - [x] monorepo 骨架
