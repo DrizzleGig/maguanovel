@@ -31,7 +31,9 @@ pnpm typecheck
 
 在更新官网下载链接、替换或下架安装包前，用已登录 GitHub CLI 的维护账号运行 `node scripts/snapshot-downloads.mjs`，把首页的历史统计与本次官网改动一起提交。下架后可在保留草稿的情况下再次运行，补齐下架前最后的下载。用 `node --test scripts/downloads.test.mjs` 核对累计数。
 
-统计按 GitHub 安装包 ID 记录历次最高下载数。公开接口不再返回的文件仍参与累计。仅已收录的文件可从草稿更新次数。彻底删除附件前务必先保存计数，删除后无法从 GitHub 补查。
+累计下载为 GitHub 安装包、GitHub 上的 magua-desktop 工具压缩包和 npm 包的文件下载次数之和。官网和命令行都直接下载 GitHub 文件，无需另加点击次数。npm 从 2026-12-22（UTC）起按完整统计日累加，未发布首份报告时仅显示已确认的 GitHub 次数。
+
+统计按 GitHub 文件 ID 记录历次最高下载数。公开接口不再返回的文件仍参与累计。仅已收录的文件可从草稿更新次数。彻底删除附件前务必先保存计数，删除后无法从 GitHub 补查。
 
 ## 状态
 

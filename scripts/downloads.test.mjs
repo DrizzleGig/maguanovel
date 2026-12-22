@@ -1,12 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {includeReleases, totals} from '../apps/official/downloads.js';
+import {includeReleases, npmDownloads, totals} from '../apps/official/downloads.js';
 
 const file = (id, count, ext = 'exe') => ({
   id, download_count:count, name:'Magua.' + ext, state:'uploaded'
 });
-const history = () => ({windows:{}, mac:{}, android:{}});
+const history = () => ({windows:{}, mac:{}, android:{}, tools:{}});
 
 test('retire, republish, and replace an installer without losing or double counting downloads', () => {
   const data = history();
@@ -27,7 +27,7 @@ test('ignore private builds, partial uploads, archives, and checksums', () => {
     {assets:[file(3, 20, 'zip'), file(4, 50, 'exe.sha256'), {...file(5, 60), state:'new'},
       file(6, 4, 'DMG'), file(7, 5, 'apk')]},
   ]);
-  assert.deepEqual(totals(data), {total:17, windows:8, mac:4, android:5});
+  assert.deepEqual(totals(data), {total:17, github:17, tools:0, windows:8, mac:4, android:5});
   assert.throws(() => includeReleases(data, [{assets:[file(1, -1)]}]));
 });
 
@@ -36,6 +36,39 @@ test('both static counters include retired releases and agree with platform tota
   const data = JSON.parse(html.match(/id="download-history">([^<]+)/)[1]);
   assert.ok(data.windows[915441252] >= 7 && data.windows[916280615] >= 6);
   const counters = [...html.matchAll(/data-count="(\w+)">([\d,]+)/g)];
-  assert.deepEqual(counters.map(m => m[1]).sort(), ['android','mac','total','total','windows']);
-  for (const [, key, value] of counters) assert.equal(value, totals(data)[key].toLocaleString('zh-CN'));
+  assert.deepEqual(counters.map(m => m[1]).sort(), ['android','github','mac','tools','total','total','windows']);
+  for (const [, key, value] of counters) assert.equal(value, totals(data, data.npm)[key].toLocaleString('zh-CN'));
+});
+
+test('count a GitHub CLI archive once and add the independent npm package count', () => {
+  const data = history();
+  const cli = {...file(2, 3), name:'magua-desktop-2.0.0-alpha.6.tgz'};
+  includeReleases(data, [{assets:[file(1, 5), cli, cli, file(3, 18, 'tgz')]}]);
+  assert.equal(totals(data).github, 8);
+  assert.equal(totals(data, {downloads:7}).total, 15);
+  assert.equal(totals(data, {downloads:0}).total, 8);
+});
+
+const point = (start, end, downloads) => ({
+  ok:true, status:200, json:async () => ({package:'magua-desktop', start, end, downloads})
+});
+
+test('a pending npm report cannot be mistaken for zero downloads', async () => {
+  assert.equal(await npmDownloads(async () => ({status:404})), null);
+  assert.equal(await npmDownloads(async () => point('2026-12-21','2026-12-21',2)), null);
+  assert.deepEqual(await npmDownloads(async () => point('2026-12-22','2026-12-22',0)),
+    {downloads:0, end:'2026-12-22'});
+  await assert.rejects(npmDownloads(async () => ({status:503})));
+});
+
+test('npm year boundaries are inclusive, incomplete reports are rejected', async t => {
+  t.mock.timers.enable({apis:['Date'], now:Date.parse('2028-03-12T00:00:00Z')});
+  const replies = [
+    point('2028-03-11','2028-03-11',1),
+    point('2026-12-22','2026-12-31',10),
+    point('2027-01-01','2027-12-31',365),
+    point('2028-01-01','2028-03-11',70)
+  ];
+  assert.deepEqual(await npmDownloads(async () => replies.shift()), {downloads:445,end:'2028-03-11'});
+  await assert.rejects(npmDownloads(async () => point('2027-01-01','2027-01-01',2)));
 });

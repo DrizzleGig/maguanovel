@@ -7,14 +7,14 @@
   <meta name="description" content="Magua 麻瓜是一款开源的小说创作 Agent。下载 Windows、安卓、Mac 测试版，用 iPhone 网页试写，查看安装说明，或在线体验创作演示。">
   <link rel="canonical" href="https://maguanovel.com/">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://formsubmit.co https://api.github.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://formsubmit.co https://api.github.com https://api.npmjs.org; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/app.webp">
   <link rel="stylesheet" href="site.css?v=single-1">
   <link rel="stylesheet" href="community.css?v=single-1">
   <link rel="stylesheet" href="resources.css?v=single-1">
   <script defer src="resources.js?v=single-1"></script>
-  <script type="application/json" id="download-history">{"windows":{"915441252":8,"916280615":7,"920625076":2,"920981546":2,"921197165":1,"921622688":2,"922194667":2,"922962183":3},"mac":{"916841242":6,"920998240":3,"921427159":2,"921796290":2,"922372094":4,"922375937":3},"android":{"916841155":4,"920625088":2,"920981445":2,"921197154":2,"921622692":2,"922121224":2,"922682683":6}}</script>
-  <script type="module" src="downloads.js?v=3"></script>
+  <script type="application/json" id="download-history">{"tools":{"923104373":1},"windows":{"915441252":8,"916280615":7,"920625076":2,"920981546":2,"921197165":1,"921622688":2,"922194667":2,"922962183":3},"mac":{"916841242":6,"920998240":3,"921427159":2,"921796290":2,"922372094":4,"922375937":3},"android":{"916841155":4,"920625088":2,"920981445":2,"921197154":2,"921622692":2,"922121224":2,"922682683":6}}</script>
+  <script type="module" src="downloads.js?v=4"></script>
   <script defer src="community.js?v=alpha6"></script>
   <script defer src="site.js?v=single-1"></script>
 </head>
@@ -65,7 +65,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="intro">
-          <div class="eyebrow"><i></i> <a href="#trials">麻瓜 2.0 公开测试</a><span></span><a href="#download-stats" class="count-link">累计下载 <b data-count="total">67</b> 次<small data-asof>（12/23）</small></a></div>
+          <div class="eyebrow"><i></i> <a href="#trials">麻瓜 2.0 公开测试</a><span></span><a href="#download-stats" class="count-link">累计下载 <b data-count="total">68</b> 次<small data-asof>（12/23）</small></a></div>
           <h1 id="headline">越写越懂你的<br>小说创作 <em>Agent</em></h1>
           <p>麻瓜回看前文找伏笔，从你的改稿里学写法。<br>下一章怎么写，你来定，也可以交给它推演。</p>
           <div class="cta">
@@ -276,14 +276,17 @@
         <h2 id="download-heading">下载中心</h2>
         <p class="guide-note">测试版请用虚构内容，更新前先备份。账号同步尚未开放。</p>
         <div class="download-stats" id="download-stats">
-          <h3>安装包累计下载 <strong data-count="total">67</strong> 次</h3>
-          <dl>
+          <h3>累计下载 <strong data-count="total">68</strong> 次</h3>
+          <p><a href="https://github.com/DrizzleGig/magua-desktop/releases">GitHub</a> <b data-count="github">68</b> 次　·　<a href="https://www.npmjs.com/package/magua-desktop">npm</a> <b data-npm-count>待统计</b></p>
+          <dl aria-label="GitHub 下载明细">
             <div><dt>Windows</dt><dd data-count="windows">27</dd></div>
             <div><dt>Mac</dt><dd data-count="mac">20</dd></div>
             <div><dt>安卓</dt><dd data-count="android">20</dd></div>
+            <div><dt>工具包</dt><dd data-count="tools">1</dd></div>
           </dl>
-          <p>统计 <a href="https://github.com/DrizzleGig/magua-desktop/releases">GitHub Releases</a> 历代安装包的下载次数，包含已下架版本和重复下载。网页试写不计入。</p>
-          <small data-update role="status">截至 2026 年 12 月 23 日</small>
+          <p>官网、GitHub 直链和命令行获取的安装包都计入 GitHub。npm 单独统计工具包下载。按文件累计，含已下架版本和重复下载。</p>
+          <small data-npm-update role="status">npm 数据待发布，暂只计入 GitHub 下载。</small>
+          <small data-update role="status">GitHub 截至 2026 年 12 月 23 日</small>
         </div>
         <p>账号服务尚未开放。当前请在一台设备上用虚构内容测试。旧版本的资料不会自动迁入，请保留原应用和备份。</p>
         <details>
