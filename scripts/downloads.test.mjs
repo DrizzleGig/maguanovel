@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {includeReleases, npmDownloads, totals} from '../apps/official/downloads.js';
+import {autoRefresh, githubDelay, includeReleases, npmDownloads, totals} from '../apps/official/downloads.js';
 
 const file = (id, count, ext = 'exe') => ({
   id, download_count:count, name:'Magua.' + ext, state:'uploaded'
@@ -71,4 +71,40 @@ test('npm year boundaries are inclusive, incomplete reports are rejected', async
   ];
   assert.deepEqual(await npmDownloads(async () => replies.shift()), {downloads:445,end:'2028-03-11'});
   await assert.rejects(npmDownloads(async () => point('2027-01-01','2027-01-01',2)));
+});
+
+test('GitHub quota and retry responses slow down automatic checks', () => {
+  const now = 1_800_000_000_000;
+  const response = remaining => ({headers:new Headers({
+    'x-ratelimit-remaining':String(remaining), 'x-ratelimit-reset':String(now/1000 + 3600)
+  })});
+  assert.equal(githubDelay(response(59), now), 75000);
+  assert.equal(githubDelay(response(10), now), 360000);
+  assert.equal(githubDelay(response(0), now), 3600000);
+  assert.equal(githubDelay({headers:new Headers({'retry-after':'180'})}, now), 180000);
+});
+
+test('refresh on a visible page, pause when hidden, resume on return and reconnect', async t => {
+  t.mock.timers.enable({apis:['Date','setTimeout'], now:Date.now()});
+  globalThis.document = new EventTarget();
+  globalThis.window = new EventTarget();
+  t.after(() => { delete globalThis.document; delete globalThis.window; });
+  const calls = [];
+  autoRefresh(force => { calls.push(force); }, 75000);
+  await Promise.resolve();
+  t.mock.timers.tick(75000);
+  await Promise.resolve();
+  assert.deepEqual(calls, [true, false]);
+  document.hidden = true;
+  document.dispatchEvent(new Event('visibilitychange'));
+  t.mock.timers.tick(240000);
+  assert.equal(calls.length, 2);
+  document.hidden = false;
+  document.dispatchEvent(new Event('visibilitychange'));
+  window.dispatchEvent(new Event('focus'));
+  await Promise.resolve();
+  assert.deepEqual(calls, [true, false, true]);
+  window.dispatchEvent(new Event('online'));
+  await Promise.resolve();
+  assert.equal(calls.length, 4);
 });
