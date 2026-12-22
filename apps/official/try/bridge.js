@@ -154,7 +154,7 @@ async function handle(msg){
    }
    el.click()
  })
- throw Error('此网页体验只在本机运行，不接入外部服务')
+ throw Error('这项操作暂未在网页版开放')
 }
 window.MaguaNative={isCompanion:()=>true,postMessage(raw){
  const msg=JSON.parse(raw)

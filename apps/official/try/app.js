@@ -153,6 +153,7 @@ async function exchange(owner,scope){
       if(scope==='novel'){
         const id=project?.id
         db.records=next.records
+        db.resume=next.resume
         project=id?db.records.find(b=>b.id===id):undefined
         if(project)room();else catalogue()
       }else if(friends)friends.refresh(next.friends)
@@ -174,6 +175,7 @@ async function exchange(owner,scope){
 }
 async function cycle(){
   if(!accountAPI||!identity)return
+  if(navigator.onLine===false){for(const scope of scopes)report(scope,'离线 · 仅本机');return}
   if(activeSync){soon(1500);return activeSync}
   const owner=identity
   activeSync=Promise.all(scopes.map(scope=>exchange(owner,scope).catch(e=>{
@@ -195,7 +197,8 @@ async function account(action){
     return sheet('登录后接着写，接着聊','<label>账号<input id="loginName" autocomplete="username" autocapitalize="none" maxlength="32" placeholder="4 至 32 位英文、数字或下划线"></label>'+
       '<label>密码<input id="loginPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="至少 12 位"></label>'+
       '<small>测试账号仅用虚构内容和独立密码。登录后使用单独书架，整书正文、章节笔记、聊天记录、个人资料及好友记忆会自动同步。不会上传游客书架、原著、未发草稿、模型密钥。退出后本机仍有缓存。请记好密码，暂不能找回。</small>'+
-      button('cloud:login','登录','primary')+button('cloud:register','注册并开启同步','flat'))
+      '<label class="row"><input type="checkbox" id="rememberOffline">在本人设备开启离线解锁（七天内需重新输入密码）</label>'+
+      button('cloud:login','登录','primary')+button('cloud:register','注册并开启同步','flat')+button('cloud:offline','断网时解锁本机资料','flat'))
   }
   if(action==='logout'&&identity){
     clearTimeout(scheduled)
@@ -204,16 +207,18 @@ async function account(action){
     const owner=identity
     identity=null
     closeSheet();home()
-    void owner.logout().catch(()=>{})
+    void owner.logout().catch(()=>error('未能清除本机离线凭据，请在此设备重新登录并退出'))
     return
   }
-  if(identity||!['login','register'].includes(action))return
+  if(identity||!['login','register','offline'].includes(action))return
   const view=pageNo
-  const owner=await accountAPI($('#loginName').value,$('#loginPassword').value,action==='register')
+  const owner=await accountAPI($('#loginName').value,$('#loginPassword').value,action==='register',{offline:action==='offline',remember:$('#rememberOffline').checked})
   if(view!==pageNo){void owner.logout().catch(()=>{});return}
   identity=owner
   for(const k of scopes)notices[k]='正在同步'
   closeSheet();home()
+  if(owner.cacheWarning)error('无法更新离线解锁设置，请检查本机存储')
+  if(owner.offline){for(const k of scopes)report(k,'本机已解锁 · 等待联网');soon();return}
   await cycle()
 }
 function accountLabel(){
@@ -751,8 +756,11 @@ function catalogue(){
   ++session
   project=current=undefined
   const [name,,object,,caption]=space[mode]
+  const last=mode==='novel'&&db.resume&&db.records.find(b=>b.id===db.resume.book)
+  const chapter=last&&last.units.find(u=>u.id===db.resume.unit&&u.revision===db.resume.revision)
   screenRoot.innerHTML=top(name)+'<i class="art hero '+mode+'"></i><h1>'+name+'</h1><p class="muted">'+caption+'</p><div class="row">'+button('new',icon('plus')+'新建'+object,'primary')+button('connect','模型与连接','flat')+button('transfer','导入和备份','flat')+cloudRow()+'</div>'+
     (companion&&!window.maguaPublicTest&&mode==='creative'?button('market:list',identity?'创作工具市场 · 许愿与试用':'创作工具市场 · 请先在首页登录'):'')+
+    (chapter?listing('resumeBook','接着写 · '+last.title,chapter.name+' · 回到上次落笔处',0):'')+
     (db.records.length?db.records.map((r,i)=>listing('open',r.title,r.units.find(u=>u.id===r.current).name+' · '+r.units.length+' 个'+space[mode][3],i)).join(''):
     '<div class="empty"><h2>还没有'+object+'</h2><p class="muted">可以先离线创作，不需要配置模型。</p></div>')
   status(); window.scrollTo(0,0)
@@ -872,6 +880,19 @@ async function dispatch(action,i){
       project=Book.record(mode,title,source)
       db.records.unshift(project);dirty();break
     }
+    case 'resumeBook':{
+      const mark=db.resume
+      const book=mode==='novel'&&mark&&db.records.find(b=>b.id===mark.book)
+      const u=book&&book.units.find(u=>u.id===mark.unit)
+      if(!u||u.revision!==mark.revision||mark.cursor<0||mark.cursor>u.text.length)throw Error('章节已更新，请从目录打开')
+      project=book
+      if(book.current!==u.id){book.current=u.id;dirty()}
+      room()
+      const page=$('#page')
+      page.focus()
+      page.setSelectionRange(mark.cursor,mark.cursor)
+      return
+    }
     case 'open':project=db.records[i];break
     case 'units':
       sheet(space[mode][3]+'目录',project.units.map((u,j)=>listing('switch',u.name,
@@ -990,6 +1011,7 @@ document.addEventListener('input',e=>{
     else current.proposal.text=value
   }else if(id==='page'){
     Book.change(current,value,firstChange)
+    if(mode==='novel')db.resume={book:project.id,unit:current.id,revision:current.revision,cursor:e.target.selectionStart}
     firstChange=false
   }else if(id==='sample'||id==='memory')current.notes=value
   else if(id==='input')current.input=value

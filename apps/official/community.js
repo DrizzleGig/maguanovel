@@ -27,7 +27,7 @@
   } else if (ios) {
     primary.href = 'try/';
     primary.textContent = '打开网页试写';
-    info.textContent = '仅保存在浏览器 · 无 AI 回复 · 暂无原生包';
+    info.textContent = '可添加到主屏幕 · AI 回复需自备密钥';
     notes.textContent = '其他设备';
     notes.href = '#download';
   }
