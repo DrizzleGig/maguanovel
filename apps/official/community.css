@@ -1,5 +1,5 @@
-/* Only the mascot in the home page masthead turns toward the name. */
-#top > .header .brand img{transform:scaleX(-1)}
+/* Face the mascot toward the wordmark in both home page brand links. */
+#top > :is(.header,footer) .brand img{transform:scaleX(-1)}
 #links{margin-left:0;gap:clamp(14px,2vw,34px)}
 #links .menu-feedback,.letter [hidden],.first-steps [hidden]{display:none}
 .feedback-link,.repo-link{min-height:40px;display:inline-flex;align-items:center;color:var(--purple);white-space:nowrap;font-size:14px;font-weight:600}

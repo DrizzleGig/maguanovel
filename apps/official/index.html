@@ -9,8 +9,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://formsubmit.co https://api.github.com; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="assets/app.webp">
-  <link rel="stylesheet" href="site.css?v=compact-modes-1">
-  <link rel="stylesheet" href="community.css?v=2-alpha2.2">
+  <link rel="stylesheet" href="site.css?v=footer-1">
+  <link rel="stylesheet" href="community.css?v=footer-1">
   <script defer src="downloads.js?v=1"></script>
   <script defer src="community.js?v=2-alpha3.1"></script>
   <script defer src="site.js?v=1.0.1"></script>
@@ -359,13 +359,26 @@
   </main>
   <footer>
     <div class="wrap foot">
-      <a class="brand" href="#top"><img src="assets/magua.webp" width="36" height="36" alt="">Magua</a>
-      <span>© 2026 Magua</span>
-      <a class="text-link" href="https://github.com/DrizzleGig/magua-desktop">GitHub</a>
-      <a class="text-link" href="https://github.com/DrizzleGig/magua-desktop/releases/tag/v1.0.1">发行说明</a>
-      <a class="text-link" href="#feedback">反馈与需求</a>
-      <a class="text-link" href="policy.html">签名与隐私</a>
-      <a class="text-link" href="#top">回到顶部 <svg><use href="#arrow"/></svg></a>
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Magua 首页顶部"><img src="assets/magua.webp" width="44" height="44" alt="">Magua</a>
+        <small>© 2026 Magua</small>
+      </div>
+      <div class="foot-group">
+        <h2>开始使用</h2>
+        <a href="#download">下载与安装</a>
+        <a href="try/">网页试写</a>
+      </div>
+      <div class="foot-group">
+        <h2>使用帮助</h2>
+        <a href="#feedback">反馈与需求</a>
+        <a href="policy.html">签名与隐私</a>
+      </div>
+      <div class="foot-group">
+        <h2>开源项目</h2>
+        <a href="https://github.com/DrizzleGig/magua-desktop">GitHub 仓库</a>
+        <a href="https://github.com/DrizzleGig/magua-desktop/releases">版本记录</a>
+      </div>
+      <a class="foot-top" href="#top">回到顶部 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
   <dialog id="viewer" aria-labelledby="viewer-title">
