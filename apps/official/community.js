@@ -20,11 +20,16 @@
     notes.href = android ? '#android-install' : '#mac-install';
     notes.textContent = '安装指南';
     trial.href = original;
-    trial.lastChild.textContent = 'Windows 正式版';
+    trial.lastChild.textContent = 'Windows 测试版';
     trial.removeAttribute('aria-label');
     guide.textContent = '全部版本';
     guide.href = '#download';
   } else if (ios) {
+    const windows = primary.cloneNode(true);
+    windows.removeAttribute('class');
+    windows.removeAttribute('aria-describedby');
+    windows.lastChild.textContent = 'Windows 测试版';
+    guide.parentElement.prepend(windows);
     primary.href = 'try/';
     primary.textContent = '打开网页试写';
     info.textContent = '可添加到主屏幕 · AI 回复需自备密钥';
