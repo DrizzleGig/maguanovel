@@ -12,12 +12,12 @@
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (android || mac) {
-    const trial = hero.querySelector(android ? 'a[href$=".apk"]' : 'a[href$=".dmg"]');
+    const trial = hero.querySelector(android ? 'a[href$=".apk"]' : '.trial-links a[href="mac/"]');
     const original = primary.href;
     primary.href = trial.href;
-    primary.lastChild.textContent = android ? '下载安卓测试版' : '下载 Mac 测试版';
-    info.textContent = android ? '安卓 8.0+ · 9.8 MB · 测试签名' : '仅 M 系列 · 11.5 MB · 未公证';
-    notes.href = android ? 'android/' : 'mac/';
+    primary.lastChild.textContent = android ? '下载安卓测试版' : '选择 Mac 测试版';
+    info.textContent = android ? '安卓 8.0+ · 9.8 MB · 测试签名' : 'Intel 桌面版 · M 系列轻量版 · 未公证';
+    notes.href = android ? 'android/' : 'mac/#install';
     notes.textContent = '安装指南';
     trial.href = original;
     trial.lastChild.textContent = 'Windows 正式版';

@@ -28,30 +28,30 @@
     <div class="edition">
       <div class="landscape" aria-hidden="true"></div>
       <h1><span translate="no">Magua</span> Mac 测试版</h1>
-      <p id="compat">点屏幕左上角的苹果菜单 →「关于本机」。需要 Apple M 系列芯片和 macOS 13 或更新版本，Intel 机型暂不支持。</p>
-      <a class="btn" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.2/Magua-2.0.0-alpha.2-Mac-arm64.dmg" aria-describedby="compat format warning">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>下载 Mac 测试版
-      </a>
-      <p id="format">版本 2.0.0-alpha.2　DMG 文件　11.5&nbsp;MB</p>
-      <p id="warning">本版没有 Apple 开发者签名和公证。若提示无法验证或应用已损坏，请停止安装，把提示截图发给邀请你的人。 <a href="https://support.apple.com/zh-cn/102445">Apple 安全说明</a></p>
+      <p id="compat">请在苹果菜单 →「关于本机」查看芯片或处理器。2.0 测试版需要 macOS 13 或更新版本。</p>
+      <a class="btn" href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.3-x64/magua-2.0.0-alpha.3-mac-x64-unsigned.dmg" aria-describedby="compat format warning"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>下载 Intel x64 桌面版</a>
+      <p id="format">2.0.0-alpha.3 · 337.2 MB · <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-2.0.0-alpha.3-x64/SHA256SUMS.txt"><u>校验值</u></a></p>
+      <p class="aside-note"><b>Apple M 系列</b> 的 2.0 原生桌面版还在准备。可下载 <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.2/Magua-2.0.0-alpha.2-Mac-arm64.dmg"><u>2.0 轻量版 alpha.2（11.5 MB）</u></a>，或保留使用 <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-1.0.1-test.1/magua-1.0.1-mac-arm64-unsigned.dmg"><u>1.0.1 桌面测试版</u></a>。尚未验证 Intel 包在 <a href="https://support.apple.com/zh-cn/102527"><u>Rosetta</u></a> 下的兼容性。</p>
+      <p id="warning">Intel 包只有临时签名，未经 Apple Developer ID 签名或公证。若提示无法验证或应用已损坏，请停止安装，把提示截图发给邀请你的人。 <a href="https://support.apple.com/zh-cn/102445">Apple 安全说明</a></p>
     </div>
     <div class="steps">
       <section>
-        <h2>怎么安装</h2>
+        <h2 id="install">安装 Intel 桌面版</h2>
         <ol id="install-steps">
-          <li>在 Mac 上点「下载 Mac 测试版」，等下载完成。打开「下载」文件夹，双击刚下载的 <b>Magua 安装包</b>（文件名以 .dmg 结尾）。</li>
-          <li>把窗口里的 <b>Magua Alpha</b> 图标拖到「应用程序」（Applications）文件夹。</li>
-          <li>打开「应用程序」，双击 <b>Magua Alpha</b>。看到「长篇小说」就可以开始了。</li>
+          <li>点「下载 Intel x64 桌面版」，下载完成后在「下载」文件夹双击 <b>.dmg</b> 文件。</li>
+          <li>把 <b>Magua</b> 拖到「应用程序」。已有同名应用时请保留两份，先备份旧资料。</li>
+          <li>打开「应用程序」，双击刚安装的 <b>Magua</b>，检查长篇、同人、角色对话和创造四个工作区。</li>
         </ol>
-        <p class="aside-note">2.0 是独立轻量版，可本机写作和添加角色好友。使用 AI 需自行配置密钥，服务商可能收费。账号和同步未开放。请保留旧书架，<a href="https://github.com/DrizzleGig/magua-desktop/releases/download/macos-1.0.1-test.1/magua-1.0.1-mac-arm64-unsigned.dmg">1.0.1 完整桌面测试版</a>仍可下载。</p>
+        <p class="aside-note">M 系列轻量版请拖入并打开 <b>Magua Alpha</b>，直接进入书架。它没有四个桌面工作区。</p>
+        <p class="aside-note">Intel 版从菜单「观月 → 好友聊天与随身书架」或按 Command + Shift + J 打开新版好友和群聊。主工作区和随身书架分别保存，不自动导入旧书库。公开版尚未开放账号同步。AI 需自备密钥，服务商可能收费。</p>
       </section>
       <section>
         <h2>试写两句，再打开看看</h2>
         <p id="sample">随便写几句就好，别放真实书稿。以下操作不用填密钥，也不用付费。</p>
         <ol id="try-steps">
-          <li>点「长篇小说」→「新建作品」，输入书名「试写」，点「开始」。</li>
+          <li>在 2.0 随身书架点「长篇小说」→「新建作品」，输入书名「试写」，点「开始」。</li>
           <li>在第一章写两句中文，换行，再改一个字。试试缩小窗口后，能不能看清按钮和正文。</li>
-          <li>等上方显示「已存本机」，同时按下 <b>Command 和 Q</b> 退出。重开 Magua，找到「试写」，看看最后改的字还在不在。</li>
+          <li>等上方显示「已存本机」，同时按下 <b>Command 和 Q</b> 退出。重开应用和随身书架，找到「试写」，看看最后改的字还在不在。</li>
         </ol>
       </section>
       <section>
@@ -65,10 +65,10 @@
 官网下载和说明 https://maguanovel.com/mac/
 
 怎么安装
-仅限 M 系列芯片。点「下载 Mac 测试版」，双击下载的 .dmg 文件，把 Magua Alpha 拖到「应用程序」再打开。如果系统提示无法验证，先停下，把提示发给我。
+对照官网芯片说明下载 2.0，打开 .dmg，把应用拖到应用程序，保留已有版本。如果系统提示无法验证，先停下，把提示发给我。
 
 怎么测试
-点「长篇小说」→「新建作品」，随便起个名，点「开始」。写两句中文，换行改个字，试试缩小窗口。等显示「已存本机」，按 Command 和 Q 退出，重新打开看看字还在不在。
+进入随身书架（Intel 版从「观月」菜单打开），点「长篇小说」→「新建作品」，随便起个名，点「开始」。写两句中文，换行改个字，试试缩小窗口。等显示「已存本机」，按 Command 和 Q 退出，重新打开看看字还在不在。
 
 怎么反馈
 打开 https://maguanovel.com/?device=mac#feedback 说说卡在哪一步。不用注册，不要填写真实书稿或密钥。</template>

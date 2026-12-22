@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="site.css?v=2-alpha1">
   <link rel="stylesheet" href="community.css?v=2-alpha2.2">
   <script defer src="downloads.js?v=1"></script>
-  <script defer src="community.js?v=2-alpha2.2"></script>
+  <script defer src="community.js?v=2-alpha3.1"></script>
   <script defer src="site.js?v=1.0.1"></script>
 </head>
 <body id="top">
@@ -73,7 +73,7 @@
           </div>
           <div class="trial-links">
             <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.3/Magua-2.0.0-alpha.3-Windows-x64-public.exe"><svg aria-hidden="true"><use href="#download-icon"/></svg>Windows 测试版</a>
-            <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.2/Magua-2.0.0-alpha.2-Mac-arm64.dmg" aria-label="下载 Mac 测试版，仅限 M 系列芯片"><svg aria-hidden="true"><use href="#download-icon"/></svg>Mac 测试版</a>
+            <a href="mac/" aria-label="选择 Mac 测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>Mac 测试版</a>
             <a href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.3/Magua-2.0.0-alpha.3-Android-public.apk" aria-label="下载安卓测试版"><svg aria-hidden="true"><use href="#download-icon"/></svg>安卓测试版</a>
             <a href="#trials">怎么安装</a>
           </div>
@@ -258,16 +258,16 @@
         </div>
         <div id="trials" class="trial-list">
           <h3>想试试新版？</h3>
-          <p>Windows 和安卓已更新至 2.0.0-alpha.3，Mac 轻量版为 alpha.2。请先用虚构内容试写。</p>
+          <p>Intel Mac 桌面版、Windows 和安卓已更新至 2.0.0-alpha.3。M 系列原生轻量版仍可下载。请先用虚构内容试写。</p>
           <div>
             <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.3/Magua-2.0.0-alpha.3-Windows-x64-public.exe" aria-describedby="windows-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载 Windows 测试版</a>
             <a class="trial-guide" href="windows/">安装与测试</a>
             <small id="windows-compat">Windows x64 · 129.5&nbsp;MB · 未签名</small>
           </div>
           <div>
-            <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.2/Magua-2.0.0-alpha.2-Mac-arm64.dmg" aria-describedby="mac-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载 Mac 测试版</a>
-            <a class="trial-guide" href="mac/" aria-label="Mac 安装与测试指南">安装与测试</a>
-            <small id="mac-compat">M 系列 · macOS 13+ · 11.5&nbsp;MB · 未经 Apple 公证</small>
+            <a class="trial-download" href="mac/" aria-describedby="mac-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>选择 Mac 测试版</a>
+            <a class="trial-guide" href="mac/#install" aria-label="Mac 安装与测试指南">安装与测试</a>
+            <small id="mac-compat">Intel 桌面版 · M 系列轻量版 · 未公证</small>
           </div>
           <div>
             <a class="trial-download" href="https://github.com/DrizzleGig/magua-desktop/releases/download/v2.0.0-alpha.3/Magua-2.0.0-alpha.3-Android-public.apk" aria-describedby="android-compat"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载安卓测试版</a>
@@ -351,7 +351,7 @@
       <h2 id="faq-title">常见问题</h2>
       <div class="answers">
         <details name="faq" id="iphone-usage"><summary>怎样用 iPhone 试写？</summary><p>用 Safari <a href="try/">打开网页试写</a>，选择「长篇小说」新建作品，或在「角色对话」中添加试读好友。点分享按钮，选择「添加到主屏幕」，如有「作为网页 App 打开」请开启。首次联网载入后可离线试写，AI 回复需要联网、自备密钥并确认发送。主屏幕版和 Safari 的记录可能分开，请固定一个入口。请用虚构内容。无痕浏览、清除网站数据或系统回收空间可能导致记录丢失。长篇请在书架点「导入和备份」，好友在聊天列表点「备份」。目前没有可安装的 iPhone 原生包。</p></details>
-        <details name="faq"><summary>支持哪些系统？怎样更新或卸载？</summary><p>正式版支持 Windows x64。另有 <a href="windows/">Windows 测试版</a>、<a href="mac/">Mac 测试版（M 系列芯片）</a>和<a href="android/">安卓测试版</a>，点开即可查看各自的安装步骤。iPhone 可<a href="try/">网页试写</a>。各设备上的书稿不会自动同步。更新或卸载前请先备份。Windows 用户可以从<a href="https://github.com/DrizzleGig/magua-desktop/releases/latest">最新正式版</a>手动下载，或在「设置 → 应用」中找到 Magua Desktop，选择「卸载」。</p></details>
+        <details name="faq"><summary>支持哪些系统？怎样更新或卸载？</summary><p>正式版支持 Windows x64。另有 <a href="windows/">Windows 测试版</a>、<a href="mac/">Mac 测试版（按芯片选择）</a>和<a href="android/">安卓测试版</a>，点开即可查看各自的安装步骤。iPhone 可<a href="try/">网页试写</a>。各设备上的书稿不会自动同步。更新或卸载前请先备份。Windows 用户可以从<a href="https://github.com/DrizzleGig/magua-desktop/releases/latest">最新正式版</a>手动下载，或在「设置 → 应用」中找到 Magua Desktop，选择「卸载」。</p></details>
         <details name="faq"><summary>怎样把旧桌面开发版的书稿带到正式版？</summary><p>2.0 轻量版请在编辑器导出正文，再按文本导入。以下快照步骤只适用于兼容的旧桌面工程。正式版使用独立资料目录。请在原应用中逐个工作区保存快照并导出，再到正式版对应模式的「设置 → 数据与备份」导入为副本，重启后选择副本。确认书稿无误前请保留原件。导出的备份是明文，请妥善保管。</p></details>
         <details name="faq"><summary>首页演示里的回答是实时生成的吗？</summary><p>所有对话和候选稿均为预写示例，用来体验创作流程。页面不调用模型，不需要账号或密钥。你在演示里改写的句子只保留在本页，刷新后会清空。</p></details>
         <details name="faq"><summary>能自己定情节，只让麻瓜帮忙推敲吗？</summary><p>可以。试试在演示里指定角色要做的事，或交给麻瓜选一个走向。两条路径都会先给出候选稿，你可以改写、保留原稿或撤销采纳。</p></details>
